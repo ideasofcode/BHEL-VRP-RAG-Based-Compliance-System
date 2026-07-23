@@ -1,4 +1,3 @@
-[README (1).md](https://github.com/user-attachments/files/30317284/README.1.md)
 <div align="center">
 
 # 🏭 BHEL Vendor Rating & Classification (VR&C) Dashboard
