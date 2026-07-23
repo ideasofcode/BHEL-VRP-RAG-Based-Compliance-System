@@ -1,0 +1,1666 @@
+[
+  {
+    "sln": 1,
+    "vCode": "40168",
+    "name": "YOKOGAWA INDIA LIMITED",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "EM"
+  },
+  {
+    "sln": 2,
+    "vCode": "40416",
+    "name": "EMERSON PROCESS MANAGEMENT (1) PVT.LTD.",
+    "city": "GURGAON",
+    "country": "INDIA",
+    "dept": "EM"
+  },
+  {
+    "sln": 3,
+    "vCode": "41217",
+    "name": "ABB LIMITED",
+    "city": "DEHRADUN",
+    "country": "INDIA",
+    "dept": "EM"
+  },
+  {
+    "sln": 4,
+    "vCode": "70001",
+    "name": "CHINA NATIONAL ERZHONG GROUP I/E CO. LTD",
+    "city": "SICHUAN PROVINCE",
+    "country": "CHINA",
+    "dept": "EM"
+  },
+  {
+    "sln": 5,
+    "vCode": "70021",
+    "name": "CHINA FIRST HEAVY INDUSTRIES",
+    "city": "BEIJING",
+    "country": "CHINA",
+    "dept": "EM"
+  },
+  {
+    "sln": 6,
+    "vCode": "70038",
+    "name": "JIANGYIN LIYAOYUAN FORGING AND STAMPING CO. LTD.",
+    "city": "JIANGYIN",
+    "country": "CHINA",
+    "dept": "EM"
+  },
+  {
+    "sln": 7,
+    "vCode": "72018",
+    "name": "BUDERUS EDELSTAHL GMBH",
+    "city": "WETZLAR",
+    "country": "GERMANY",
+    "dept": "EM"
+  },
+  {
+    "sln": 8,
+    "vCode": "72134",
+    "name": "ABB UTILITY AUTOMATION GMBH",
+    "city": "MINDEN",
+    "country": "GERMANY",
+    "dept": "EM"
+  },
+  {
+    "sln": 9,
+    "vCode": "72298",
+    "name": "KME GERMANY AG & CO. KG",
+    "city": "OSNABRUECK",
+    "country": "GERMANY",
+    "dept": "EM"
+  },
+  {
+    "sln": 10,
+    "vCode": "72501",
+    "name": "SAARSCHMIEDE GMBH",
+    "city": "VOELKLINGEN",
+    "country": "GERMANY",
+    "dept": "EM"
+  },
+  {
+    "sln": 11,
+    "vCode": "72753",
+    "name": "ENERGIETECHNIK ESSEN GMBH",
+    "city": "ESSEN",
+    "country": "GERMANY",
+    "dept": "EM"
+  },
+  {
+    "sln": 12,
+    "vCode": "73001",
+    "name": "SUMITOMO CORPORATION",
+    "city": "TOKYO",
+    "country": "JAPAN",
+    "dept": "EM"
+  },
+  {
+    "sln": 13,
+    "vCode": "73111",
+    "name": "JAPAN CASTING AND FORGING CORPORATION",
+    "city": "TOKYO",
+    "country": "JAPAN",
+    "dept": "EM"
+  },
+  {
+    "sln": 14,
+    "vCode": "77017",
+    "name": "AUBERT & DUVAL",
+    "city": "PAMIERS CEDEX",
+    "country": "FRANCE",
+    "dept": "EM"
+  },
+  {
+    "sln": 15,
+    "vCode": "79011",
+    "name": "SOCIETA DELLE FUCINE S.R.L",
+    "city": "TERNI",
+    "country": "ITALY",
+    "dept": "EM"
+  },
+  {
+    "sln": 16,
+    "vCode": "79079",
+    "name": "SOCIETA METALLURGICA MINOTTI S.A.S",
+    "city": "VAREDO",
+    "country": "ITALY",
+    "dept": "EM"
+  },
+  {
+    "sln": 17,
+    "vCode": "80034",
+    "name": "SWISSMETAL INDUSTRIES LTD.",
+    "city": "DORNACH",
+    "country": "SWITZERLAND",
+    "dept": "EM"
+  },
+  {
+    "sln": 18,
+    "vCode": "83026",
+    "name": "UMP TRADING S.A.",
+    "city": "LUGANO",
+    "country": "SWITZERLAND",
+    "dept": "EM"
+  },
+  {
+    "sln": 19,
+    "vCode": "85019",
+    "name": "PILSEN STEEL S.R.O.",
+    "city": "PLZEN",
+    "country": "CZECH REPUBLIC",
+    "dept": "EM"
+  },
+  {
+    "sln": 20,
+    "vCode": "87002",
+    "name": "LUVATA PORI OY",
+    "city": "PORI",
+    "country": "FINLAND",
+    "dept": "EM"
+  },
+  {
+    "sln": 1,
+    "vCode": "09169",
+    "name": "BHARAT HEAVY ELECTRICALS LTD. CFFP",
+    "city": "HARDWAR",
+    "country": "INDIA",
+    "dept": "TUR"
+  },
+  {
+    "sln": 2,
+    "vCode": "70001",
+    "name": "CHINA NATIONAL ERZHONG GROUP I/E CO. LTD",
+    "city": "SICHUAN PROVINCE",
+    "country": "CHINA",
+    "dept": "TUR"
+  },
+  {
+    "sln": 3,
+    "vCode": "70009",
+    "name": "CO-LINK INTERNATIONAL TRADE CO. LTD.",
+    "city": "SHANGHAI",
+    "country": "CHINA",
+    "dept": "TUR"
+  },
+  {
+    "sln": 4,
+    "vCode": "70013",
+    "name": "SHANGHAI HEAVY MACHINERY PLANT CO. LTD.",
+    "city": "SHANGHAI",
+    "country": "CHINA",
+    "dept": "TUR"
+  },
+  {
+    "sln": 5,
+    "vCode": "70021",
+    "name": "CHINA FIRST HEAVY INDUSTRIES",
+    "city": "BEIJING",
+    "country": "CHINA",
+    "dept": "TUR"
+  },
+  {
+    "sln": 6,
+    "vCode": "70023",
+    "name": "JILIN YE YE IMPORT AND EXPORT CO. LTD",
+    "city": "CHANGCHUN CITY",
+    "country": "CHINA",
+    "dept": "TUR"
+  },
+  {
+    "sln": 7,
+    "vCode": "72018",
+    "name": "BUDERUS EDELSTAHL GMBH",
+    "city": "WETZLAR",
+    "country": "GERMANY",
+    "dept": "TUR"
+  },
+  {
+    "sln": 8,
+    "vCode": "72501",
+    "name": "SAARSCHMIEDE GMBH",
+    "city": "VOELKLINGEN",
+    "country": "GERMANY",
+    "dept": "TUR"
+  },
+  {
+    "sln": 9,
+    "vCode": "72768",
+    "name": "SCHMIEDEWERKE GRODITZ GMBH",
+    "city": "GRODITZ",
+    "country": "GERMANY",
+    "dept": "TUR"
+  },
+  {
+    "sln": 10,
+    "vCode": "73001",
+    "name": "SUMITOMO CORPORATION",
+    "city": "TOKYO",
+    "country": "JAPAN",
+    "dept": "TUR"
+  },
+  {
+    "sln": 11,
+    "vCode": "73111",
+    "name": "JAPAN CASTING AND FORGING CORPORATION",
+    "city": "TOKYO",
+    "country": "JAPAN",
+    "dept": "TUR"
+  },
+  {
+    "sln": 12,
+    "vCode": "79001",
+    "name": "NUGO ROMANO S.P.A.",
+    "city": "PIEDIMULERA",
+    "country": "ITALY",
+    "dept": "TUR"
+  },
+  {
+    "sln": 13,
+    "vCode": "79011",
+    "name": "SOCIETA DELLE FUCINE S.R.L",
+    "city": "TERNI",
+    "country": "ITALY",
+    "dept": "TUR"
+  },
+  {
+    "sln": 14,
+    "vCode": "79100",
+    "name": "ROSSL & DUSO SPA",
+    "city": "VEDELAGO",
+    "country": "ITALY",
+    "dept": "TUR"
+  },
+  {
+    "sln": 15,
+    "vCode": "79106",
+    "name": "BRUNO PRESEZZI SPA",
+    "city": "ITALY",
+    "country": "ITALY",
+    "dept": "TUR"
+  },
+  {
+    "sln": 16,
+    "vCode": "83023",
+    "name": "OMZ-SPECIAL STEELS",
+    "city": "SAINT PETERSBURG",
+    "country": "RUSSIA",
+    "dept": "TUR"
+  },
+  {
+    "sln": 17,
+    "vCode": "83026",
+    "name": "UMP TRADING S.A.",
+    "city": "LUGANO",
+    "country": "SWITZERLAND",
+    "dept": "TUR"
+  },
+  {
+    "sln": 18,
+    "vCode": "85019",
+    "name": "PILSEN STEEL S.R.O.",
+    "city": "PLZEN",
+    "country": "CZECH REPUBLIC",
+    "dept": "TUR"
+  },
+  {
+    "sln": 19,
+    "vCode": "96031",
+    "name": "MACHINEFABRIEK AMERSFOORT B.V.",
+    "city": "IJSSELSTEIN",
+    "country": "THE NETHERLANDS",
+    "dept": "TUR"
+  },
+  {
+    "sln": 20,
+    "vCode": "97001",
+    "name": "TURBO MACHINERY LTD",
+    "city": "BUDAPEST",
+    "country": "HUNGARY",
+    "dept": "TUR"
+  },
+  {
+    "sln": 1,
+    "vCode": "102968",
+    "name": "SANDOZ METALS (INDIA)",
+    "city": "MUMBAI",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 2,
+    "vCode": "03598",
+    "name": "ARCVAC FORGECAST LTD",
+    "city": "KOLKATA",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 3,
+    "vCode": "04064",
+    "name": "THE STAR WIRE (INDIA) LTD",
+    "city": "MANDI GOBINDGARH",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 4,
+    "vCode": "06001",
+    "name": "LIFTWEL ENGINEERS",
+    "city": "YAMUNANAGAR",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 5,
+    "vCode": "06018",
+    "name": "PAL ENGG CORPORATION",
+    "city": "YAMUNANAGAR",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 6,
+    "vCode": "06021",
+    "name": "DARSHANI ENTERPRISES",
+    "city": "YAMUNANAGAR",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 7,
+    "vCode": "06023",
+    "name": "MODERN FABRICATORS & ENGINEERS",
+    "city": "YAMUNANAGAR",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 8,
+    "vCode": "06024",
+    "name": "THE INDIAN SUGAR AND GENERAL ENGINEERING CORP.",
+    "city": "YAMUNANAGAR",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 9,
+    "vCode": "06034",
+    "name": "BHUPENDRA ENGG. ENTERPRISES",
+    "city": "YAMUNANAGAR",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 10,
+    "vCode": "06063",
+    "name": "STEEL CRAFT INDUSTRIES",
+    "city": "YAMUNANAGAR",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 11,
+    "vCode": "06068",
+    "name": "STAR WIRE (INDIA) LTD.",
+    "city": "BALLABGARH",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 12,
+    "vCode": "08287",
+    "name": "PIONEER FABRICATORS (P) LTD.",
+    "city": "MEERUT",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 13,
+    "vCode": "09169",
+    "name": "BHARAT HEAVY ELECTRICALS LTD. CFFP",
+    "city": "HARDWAR",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 14,
+    "vCode": "09350",
+    "name": "SHAPE ENGINEERING CO. PVT. LTD.",
+    "city": "HARDWAR",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 15,
+    "vCode": "09351",
+    "name": "UNITECH MACHINES LTD",
+    "city": "SAHARANPUR",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 16,
+    "vCode": "09398",
+    "name": "JAI GANESH ENGG. INDUSTRY",
+    "city": "HARDWAR",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 17,
+    "vCode": "09472",
+    "name": "FAB TECH (INDIA)",
+    "city": "HARDWAR",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 18,
+    "vCode": "09858",
+    "name": "THE KING SUGAR & GENERAL ENGINEERING CO.",
+    "city": "SAHARANPUR",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 19,
+    "vCode": "12064",
+    "name": "B.R. SUPPLY CORPORATION",
+    "city": "LUCKNOW",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 20,
+    "vCode": "16126",
+    "name": "BHARAT HEAVY ELECTRICALS LTD. BHOPAL",
+    "city": "BHOPAL",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 21,
+    "vCode": "17013",
+    "name": "BHILAI ENGG. CORPORATION",
+    "city": "BHILAI",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 22,
+    "vCode": "17014",
+    "name": "SIMPLEX ENGG. AND FOUNDRY WORK PVT LTD.",
+    "city": "BHILAI",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 23,
+    "vCode": "19001",
+    "name": "THE ANUP ENGINEERING LIMITED",
+    "city": "AHMEDABAD",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 24,
+    "vCode": "21050",
+    "name": "ISMT LIMITED",
+    "city": "PUNE",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 25,
+    "vCode": "21181",
+    "name": "KALYANI CARPENTER SPECIAL STEEL LTD.",
+    "city": "PUNE",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 26,
+    "vCode": "22721",
+    "name": "KAY BOUVET ENGINEERING PVT LTD",
+    "city": "SATARA",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 27,
+    "vCode": "22725",
+    "name": "DIFFUSION ENGINEERS LIMITED",
+    "city": "NAGPUR",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 28,
+    "vCode": "23139",
+    "name": "KITTI STEELS LIMITED",
+    "city": "GHATKESAR",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 29,
+    "vCode": "23145",
+    "name": "N.S. ENGINEERING COMPANY (P) LTD",
+    "city": "HYDERABAD",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 30,
+    "vCode": "24023",
+    "name": "BHARAT HEAVY PLATE & VESSELS LTD",
+    "city": "VISHAKHAPATNAM",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 31,
+    "vCode": "26048",
+    "name": "SREE VENKATESWARA ENGINEERING CORP.",
+    "city": "COIMBATORE",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 32,
+    "vCode": "40303",
+    "name": "STEEL AUTHORITY OF INDIA LTD",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 33,
+    "vCode": "41122",
+    "name": "SUN FLAG IRON & STEEL CO. LTD.",
+    "city": "FARIDABAD",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 34,
+    "vCode": "41365",
+    "name": "FACOR STEELS LIMITED",
+    "city": "CHENNAI",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 35,
+    "vCode": "41544",
+    "name": "GORADIA SPECIAL STEEL LTD",
+    "city": "KHOPOLI",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 36,
+    "vCode": "41546",
+    "name": "TRIO FAB (INDIA) PVT LTD",
+    "city": "NAVI MUMBAI",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 37,
+    "vCode": "41561",
+    "name": "HINDUSTAN DORR-OLIVER LTD",
+    "city": "MUMBAI",
+    "country": "INDIA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 38,
+    "vCode": "79001",
+    "name": "NUGO ROMANO S.P.A.",
+    "city": "PIEDIMULERA",
+    "country": "ITALY",
+    "dept": "FAB"
+  },
+  {
+    "sln": 39,
+    "vCode": "90010",
+    "name": "LARA GLOBAL",
+    "city": "KOWLOON",
+    "country": "HONG KONG",
+    "dept": "FAB"
+  },
+  {
+    "sln": 40,
+    "vCode": "91015",
+    "name": "BHI CO., LTD",
+    "city": "KYUNGNAM",
+    "country": "SOUTH KOREA",
+    "dept": "FAB"
+  },
+  {
+    "sln": 1,
+    "vCode": "01498",
+    "name": "FENNER (INDIA) LTD",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "SER"
+  },
+  {
+    "sln": 2,
+    "vCode": "02009",
+    "name": "ESOOFALI ESMAILJI KARACHIWALLA & CO",
+    "city": "MUMBAI",
+    "country": "INDIA",
+    "dept": "SER"
+  },
+  {
+    "sln": 3,
+    "vCode": "02721",
+    "name": "VEROMECH INCORPORATED",
+    "city": "MUMBAI",
+    "country": "INDIA",
+    "dept": "SER"
+  },
+  {
+    "sln": 4,
+    "vCode": "03604",
+    "name": "FLEXER RUBBERS PVT. LTD",
+    "city": "HOOGHLY",
+    "country": "INDIA",
+    "dept": "SER"
+  },
+  {
+    "sln": 5,
+    "vCode": "04146",
+    "name": "NAVYUG (INDIA) LIMITED",
+    "city": "JALANDHAR",
+    "country": "INDIA",
+    "dept": "SER"
+  },
+  {
+    "sln": 6,
+    "vCode": "22716",
+    "name": "PIX TRANSMISSIONS LIMITED",
+    "city": "NAGPUR",
+    "country": "INDIA",
+    "dept": "SER"
+  },
+  {
+    "sln": 7,
+    "vCode": "40081",
+    "name": "USHA MARTIN INDUSTRIES LTD.",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "SER"
+  },
+  {
+    "sln": 8,
+    "vCode": "40581",
+    "name": "ASAHI ROPES PVT LTD",
+    "city": "DELHI",
+    "country": "INDIA",
+    "dept": "SER"
+  },
+  {
+    "sln": 1,
+    "vCode": "101383",
+    "name": "CASTROL INDIA LTD.",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 2,
+    "vCode": "01640",
+    "name": "KEWALSON",
+    "city": "DELHI",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 3,
+    "vCode": "01659",
+    "name": "TIDE WATER OIL CO (INDIA) LIMITED",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 4,
+    "vCode": "02793",
+    "name": "SAVITA CHEMICALS LIMITED",
+    "city": "MUMBAI",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 5,
+    "vCode": "03550",
+    "name": "M.J. TRADERS",
+    "city": "KOLKATA",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 6,
+    "vCode": "05110",
+    "name": "VIVEK ENTERPRISES",
+    "city": "FARIDABAD",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 7,
+    "vCode": "07063",
+    "name": "SHRIRAM VINYL & CHEMICAL INDUSTRIES",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 8,
+    "vCode": "08167",
+    "name": "SHALIMAR PAINTS LIMITED",
+    "city": "GHAZIABAD",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 9,
+    "vCode": "08169",
+    "name": "JENSON & NICHOLSON INDIA LTD",
+    "city": "GHAZIABAD",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 10,
+    "vCode": "09048",
+    "name": "SHADI TULA & SONS",
+    "city": "ROORKEE",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 11,
+    "vCode": "09113",
+    "name": "RAM PANJWANI & CO.",
+    "city": "HARDWAR",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 12,
+    "vCode": "09218",
+    "name": "GARHWAL MANDAL VIKAS NIGAM LTD",
+    "city": "RISHIKESH",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 13,
+    "vCode": "09337",
+    "name": "CAST WELL INDIA",
+    "city": "HARDWAR",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 14,
+    "vCode": "09407",
+    "name": "ROSHAN LAL ASHOKE KUMAR",
+    "city": "ROORKEE",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 15,
+    "vCode": "09488",
+    "name": "VAIBHAV ENTERPRISES",
+    "city": "HARDWAR",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 16,
+    "vCode": "09493",
+    "name": "INDIAN OIL CORPORATION LTD (DOLG)",
+    "city": "HARDWAR",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 17,
+    "vCode": "10113",
+    "name": "CEMENT CORPORATION OF INDIA LTD.",
+    "city": "DEHRADUN",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 18,
+    "vCode": "10131",
+    "name": "WOOD SPOT",
+    "city": "DEHRADUN",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 19,
+    "vCode": "11051",
+    "name": "INDIAN OIL CORPORATION LIMITED",
+    "city": "BAREILLY",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 20,
+    "vCode": "11207",
+    "name": "BHARAT PETROLEUM CORPORATION LTD.",
+    "city": "GAUTAM BUDH NAGAR",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 21,
+    "vCode": "16102",
+    "name": "THE SUPREME INDUSTRIES LIMITED",
+    "city": "BHOPAL",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 22,
+    "vCode": "18097",
+    "name": "VARIETY LUMBERS PVT. LTD.",
+    "city": "GUJARAT",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 23,
+    "vCode": "33009",
+    "name": "REGENCY CARBIDE PVT. LTD.",
+    "city": "PANTASAHIB",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 24,
+    "vCode": "40299",
+    "name": "BERGER PAINTS INDIA LIMITED",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 25,
+    "vCode": "40350",
+    "name": "JINDAL TRADE LINKERS (REGD)",
+    "city": "DELHI",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 26,
+    "vCode": "40405",
+    "name": "ASIAN PAINTS LIMITED",
+    "city": "PANCHKULA",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 27,
+    "vCode": "40547",
+    "name": "IBP CALTEX LIMITED",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 28,
+    "vCode": "40589",
+    "name": "APAR INDUSTRIES LIMITED",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 29,
+    "vCode": "40732",
+    "name": "HINDUSTAN PETROLEUM CORPORATION LTD.",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 30,
+    "vCode": "41079",
+    "name": "VIKAS INDUSTRIES",
+    "city": "GANDHIDHAM",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 31,
+    "vCode": "41195",
+    "name": "G.P. ENTERPRISES",
+    "city": "KANPUR",
+    "country": "INDIA",
+    "dept": "CN"
+  },
+  {
+    "sln": 1,
+    "vCode": "01030",
+    "name": "MATHER AND PLATT PUMPS LTD.",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 2,
+    "vCode": "01047",
+    "name": "ALFA LAVAL (INDIA) LIMITED",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 3,
+    "vCode": "01354",
+    "name": "LLOYD INSULATIONS (INDIA) LTD.",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 4,
+    "vCode": "02585",
+    "name": "PENNWALT LIMITED",
+    "city": "NAVI MUMBAI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 5,
+    "vCode": "02765",
+    "name": "ENDEE ENGINEERS PVT. LTD.",
+    "city": "MUMBAI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 6,
+    "vCode": "02881",
+    "name": "TUSHACO PUMPS PRIVATE LIMITED",
+    "city": "MUMBAI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 7,
+    "vCode": "02992",
+    "name": "SOLARIS CHEMICAL CORPORATION",
+    "city": "MUMBAI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 8,
+    "vCode": "03480",
+    "name": "SPRING SUPPORTS MFG. CO.",
+    "city": "HOWRAH",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 9,
+    "vCode": "05049",
+    "name": "BENGAL INDUSTRIES PVT. LTD.",
+    "city": "FARIDABAD",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 10,
+    "vCode": "05071",
+    "name": "MICRO PRECISION PRODUCTS (P) LTD.",
+    "city": "FARIDABAD",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 11,
+    "vCode": "05100",
+    "name": "DEE DEVELOPMENT ENGINEERS LTD.",
+    "city": "FARIDABAD",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 12,
+    "vCode": "05104",
+    "name": "BCH ELECTRIC LIMITED",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 13,
+    "vCode": "06018",
+    "name": "PAL ENGG CORPORATION",
+    "city": "YAMUNANAGAR",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 14,
+    "vCode": "06021",
+    "name": "DARSHANI ENTERPRISES",
+    "city": "YAMUNANAGAR",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 15,
+    "vCode": "06125",
+    "name": "SIEMENS LIMITED",
+    "city": "GURGAON",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 16,
+    "vCode": "08241",
+    "name": "KSB PUMPS LIMITED",
+    "city": "NOIDA",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 17,
+    "vCode": "08279",
+    "name": "JAKSON ENGINEERS LTD",
+    "city": "GREATER NOIDA",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 18,
+    "vCode": "09350",
+    "name": "SHAPE ENGINEERING CO. PVT. LTD.",
+    "city": "HARDWAR",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 19,
+    "vCode": "09351",
+    "name": "UNITECH MACHINES LTD",
+    "city": "SAHARANPUR",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 20,
+    "vCode": "09398",
+    "name": "JAI GANESH ENGG. INDUSTRY",
+    "city": "HARDWAR",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 21,
+    "vCode": "09472",
+    "name": "FAB TECH (INDIA)",
+    "city": "HARDWAR",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 22,
+    "vCode": "09493",
+    "name": "INDIAN OIL CORPORATION LTD (DOLG)",
+    "city": "HARDWAR",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 23,
+    "vCode": "12001",
+    "name": "BHARAT PUMPS AND COMPRESSORS LIMITED",
+    "city": "ALLAHABAD",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 24,
+    "vCode": "16051",
+    "name": "BEND JOINTS",
+    "city": "BHOPAL",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 25,
+    "vCode": "16130",
+    "name": "DEWAS HYDROQUIP PVT. LTD.",
+    "city": "DEWAS",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 26,
+    "vCode": "18076",
+    "name": "HEMENDRA METAL INDUSTRIES",
+    "city": "VALSAD",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 27,
+    "vCode": "19102",
+    "name": "RATNAMANI METALS & TUBES LTD",
+    "city": "AHMEDABAD",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 28,
+    "vCode": "21004",
+    "name": "THERMAX LIMITED",
+    "city": "PUNE",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 29,
+    "vCode": "23081",
+    "name": "SARATHI ENGG ENTERPRISES",
+    "city": "HYDERABAD",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 30,
+    "vCode": "23093",
+    "name": "EPE PROCESS FILTERS & ACCUMULATORS PVT LTD",
+    "city": "HYDERABAD",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 31,
+    "vCode": "23106",
+    "name": "CST VALINOX LTD.",
+    "city": "ANDHRA PRADESH",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 32,
+    "vCode": "27006",
+    "name": "INSTRUMENTATION LIMITED",
+    "city": "PALGHAT",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 33,
+    "vCode": "28059",
+    "name": "BHARAT HEAVY ELECTRICALS LTD. PIPING CENTRE",
+    "city": "CHENNAI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 34,
+    "vCode": "29037",
+    "name": "INDIRA INDUSTRIES",
+    "city": "RANIPET",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 35,
+    "vCode": "29050",
+    "name": "ACOUSTICS INDIA PVT. LTD.",
+    "city": "TIRUCHIRAPALLI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 36,
+    "vCode": "40513",
+    "name": "KIRLOSKAR BROTHERS LTD",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 37,
+    "vCode": "40715",
+    "name": "MURUGAPPA MORGAN THERMAL CERAMICS LTD.",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 38,
+    "vCode": "41078",
+    "name": "MINWOOL ROCK FIBRES LTD",
+    "city": "HYDERABAD",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 39,
+    "vCode": "41220",
+    "name": "WESTFALIA SEPARATOR INDIA PVT. LTD.",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 40,
+    "vCode": "41246",
+    "name": "REMI EDELSTAHL TUBULARS LTD",
+    "city": "MUMBAI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 41,
+    "vCode": "41282",
+    "name": "MILTON ROY INDIA PVT LTD.",
+    "city": "CHENNAI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 42,
+    "vCode": "41313",
+    "name": "DRESSER VALVE INDIA PVT LTD.",
+    "city": "COIMBATORE",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 43,
+    "vCode": "41319",
+    "name": "BBM ACOUSTIC (INDIA) PVT. LTD",
+    "city": "PUNE",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 44,
+    "vCode": "41339",
+    "name": "BABY ENGINEERING PVT. LTD.",
+    "city": "TIRUCHIRAPALLI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 45,
+    "vCode": "41481",
+    "name": "RATNADEEP METAL & TUBES LTD.",
+    "city": "MUMBAI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 46,
+    "vCode": "41587",
+    "name": "DELTA PD PUMPS PVT. LTD.",
+    "city": "MUMBAI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 47,
+    "vCode": "70003",
+    "name": "GARDNER DENVER NASH MACHINERY LTD.",
+    "city": "SHANDONG",
+    "country": "CHINA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 48,
+    "vCode": "70024",
+    "name": "GUANGDONG FOSHAN PUMP FACTORY CO. LTD",
+    "city": "GUANGDONG",
+    "country": "CHINA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 49,
+    "vCode": "71253",
+    "name": "MICHELL INSTRUMENTS LIMITED",
+    "city": "ELY",
+    "country": "UNITED KINGDOM",
+    "dept": "BOI"
+  },
+  {
+    "sln": 50,
+    "vCode": "71275",
+    "name": "EDWARDS LIMITED",
+    "city": "WEST SUSSEX",
+    "country": "UNITED KINGDOM",
+    "dept": "BOI"
+  },
+  {
+    "sln": 51,
+    "vCode": "71277",
+    "name": "CHEMTURA SINGAPORE PTE. LTD.",
+    "city": "SINGAPORE",
+    "country": "SINGAPORE",
+    "dept": "BOI"
+  },
+  {
+    "sln": 52,
+    "vCode": "72128",
+    "name": "LISEGA AG",
+    "city": "ZEVEN",
+    "country": "GERMANY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 53,
+    "vCode": "72562",
+    "name": "GESELLSCHAFT FUR GERATEBAU MBH",
+    "city": "DORTMUND",
+    "country": "GERMANY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 54,
+    "vCode": "72589",
+    "name": "HYDAC TECHNOLOGY GMBH",
+    "city": "SULZBACH/SAAR",
+    "country": "GERMANY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 55,
+    "vCode": "72649",
+    "name": "WELLAND & TUXHORN AG",
+    "city": "BIELEFELD",
+    "country": "GERMANY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 56,
+    "vCode": "72660",
+    "name": "SCHOELLER WERK GMBH & CO.KG",
+    "city": "HELLENTHAL",
+    "country": "GERMANY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 57,
+    "vCode": "72785",
+    "name": "BOMAFA ARMATUREN GMBH",
+    "city": "BOCHUM",
+    "country": "GERMANY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 58,
+    "vCode": "72847",
+    "name": "HEINRICH TAPP GMBH & CO. KG",
+    "city": "MULHEIM",
+    "country": "GERMANY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 59,
+    "vCode": "72848",
+    "name": "AEL APPARATEBAU GMBH LEISNIG",
+    "city": "LEISNIG",
+    "country": "GERMANY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 60,
+    "vCode": "72850",
+    "name": "VDL DELMAS GMBH",
+    "city": "BERLIN",
+    "country": "GERMANY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 61,
+    "vCode": "73001",
+    "name": "SUMITOMO CORPORATION",
+    "city": "TOKYO",
+    "country": "JAPAN",
+    "dept": "BOI"
+  },
+  {
+    "sln": 62,
+    "vCode": "73005",
+    "name": "KOBE STEEL LTD.",
+    "city": "TOKYO",
+    "country": "JAPAN",
+    "dept": "BOI"
+  },
+  {
+    "sln": 63,
+    "vCode": "73100",
+    "name": "METAL ONE CORPORATION",
+    "city": "TOKYO",
+    "country": "JAPAN",
+    "dept": "BOI"
+  },
+  {
+    "sln": 64,
+    "vCode": "73106",
+    "name": "SUMITOMO LIGHT METAL INDUSTRIES LTD.",
+    "city": "TOKYO",
+    "country": "JAPAN",
+    "dept": "BOI"
+  },
+  {
+    "sln": 65,
+    "vCode": "73113",
+    "name": "TSURUMI MANUFACTURING CO. LTD.",
+    "city": "OSAKA",
+    "country": "JAPAN",
+    "dept": "BOI"
+  },
+  {
+    "sln": 66,
+    "vCode": "74211",
+    "name": "RATH GIBSON, LLC.",
+    "city": "LINCOLNSHIRE",
+    "country": "USA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 67,
+    "vCode": "74218",
+    "name": "UNITI TITANIUM",
+    "city": "PENNSYLVANIA",
+    "country": "USA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 68,
+    "vCode": "74228",
+    "name": "UNIQUE SYSTEMS INC",
+    "city": "NEW JERSEY",
+    "country": "USA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 69,
+    "vCode": "77016",
+    "name": "VALTIMET SAS",
+    "city": "CEDEX",
+    "country": "FRANCE",
+    "dept": "BOI"
+  },
+  {
+    "sln": 70,
+    "vCode": "77045",
+    "name": "PRODUCTS CHIMIQUES AUXILLIAIRES ET DE SYNTHESE",
+    "city": "LONGJUMEAU",
+    "country": "FRANCE",
+    "dept": "BOI"
+  },
+  {
+    "sln": 71,
+    "vCode": "79023",
+    "name": "FLENCO SPA",
+    "city": "AVIGLIANA",
+    "country": "ITALY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 72,
+    "vCode": "79074",
+    "name": "TM TECNOMATIC S.PA",
+    "city": "CREMONA",
+    "country": "ITALY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 73,
+    "vCode": "79099",
+    "name": "BARTEC GMBH",
+    "city": "BAD MERGENTHEIM",
+    "country": "GERMANY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 74,
+    "vCode": "80089",
+    "name": "CCI AG",
+    "city": "WINTERTHUR",
+    "country": "SWITZERLAND",
+    "dept": "BOI"
+  },
+  {
+    "sln": 75,
+    "vCode": "82045",
+    "name": "SEIKO FLOW CONTROL GMBH",
+    "city": "STOCKERAU",
+    "country": "AUSTRIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 76,
+    "vCode": "91002",
+    "name": "GARDNER DENVER KOREA LTD.",
+    "city": "SEOUL",
+    "country": "SOUTH KOREA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 77,
+    "vCode": "91011",
+    "name": "SHINHAN METAL CO. LTD",
+    "city": "SIHUNG CITY",
+    "country": "SOUTH KOREA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 78,
+    "vCode": "95001",
+    "name": "GE SENSING EMEA",
+    "city": "SHANNON",
+    "country": "IRELAND",
+    "dept": "BOI"
+  },
+  {
+    "sln": 79,
+    "vCode": "01004",
+    "name": "AIR LINK ENGINEERS PVT LTD",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 80,
+    "vCode": "01089",
+    "name": "DASPASS SALES CORPORATION",
+    "city": "NEW DELHI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 81,
+    "vCode": "01936",
+    "name": "SK SYSTEMS PVT. LTD.",
+    "city": "DELHI",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 82,
+    "vCode": "06125",
+    "name": "SIEMENS LIMITED",
+    "city": "GURGAON",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 83,
+    "vCode": "19093",
+    "name": "CB DOCTOR VENTILATORS PVT LTD",
+    "city": "AHMEDABAD",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 84,
+    "vCode": "41242",
+    "name": "SANDVIK ASIA LIMITED (KANTHAL)",
+    "city": "HOSUR",
+    "country": "INDIA",
+    "dept": "BOI"
+  },
+  {
+    "sln": 85,
+    "vCode": "72100",
+    "name": "BOLL & KIRCH FILTERBAU GMBH",
+    "city": "KERPEN",
+    "country": "GERMANY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 86,
+    "vCode": "72170",
+    "name": "DUSSEN-SCHLICK GMBH",
+    "city": "UNTERSIEMAU",
+    "country": "GERMANY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 87,
+    "vCode": "72207",
+    "name": "K.& H.EPPENSTEINER GMBH & CO KG",
+    "city": "HARDTWALDSTRASSE",
+    "country": "GERMANY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 88,
+    "vCode": "72343",
+    "name": "ELWA ELEKTRO-WARME MUNCHEN GMBH & CO. KG",
+    "city": "MUNICH",
+    "country": "GERMANY",
+    "dept": "BOI"
+  },
+  {
+    "sln": 89,
+    "vCode": "72730",
+    "name": "HYDAC FILTERTECHNIK GMBH",
+    "city": "SULZBACH/SAAR",
+    "country": "GERMANY",
+    "dept": "BOI"
+  }
+]

@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BHEL Vendor Rating &amp; Classification Management System</title>
+<meta name="description" content="Procurement stakeholder dashboard for viewing, filtering, scoring, and tiering vendors based on multi-dimensional performance data with cross-plant visibility and criticality-based risk flagging."/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        bhel: {
+          50: '#eef7ff',
+          100: '#d9edff',
+          200: '#bce0ff',
+          300: '#8eceff',
+          400: '#59b2ff',
+          500: '#3391ff',
+          600: '#1b6ff5',
+          700: '#1459e1',
+          800: '#1748b6',
+          900: '#193f8f',
+          950: '#0c1f46',
+        },
+        teal: {
+          50: '#effefb',
+          100: '#c8fff4',
+          200: '#91feea',
+          300: '#53f5dc',
+          400: '#20e0ca',
+          500: '#07c4b1',
+          600: '#039e92',
+          700: '#077e76',
+          800: '#0b6460',
+          900: '#0e534f',
+          950: '#003332',
+        },
+        slate: {
+          850: '#172033',
+          925: '#0d1526',
+        }
+      }
+    }
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prop-types/15.8.1/prop-types.min.js"></script>
+<script src="https://unpkg.com/react-is@18.2.0/umd/react-is.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
+<style>
+  * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: #080e1a; color: #e2e8f0; transition: background 0.4s, color 0.4s; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0d1526; }
+  ::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2a5080; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 8px rgba(51,145,255,0.2); } 50% { box-shadow: 0 0 20px rgba(51,145,255,0.4); } }
+  @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+  @keyframes toastIn { from { opacity: 0; transform: translateX(80px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes toastOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(80px); } }
+  @keyframes countUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .animate-fadeIn { animation: fadeIn 0.4s ease-out both; }
+  .animate-slideIn { animation: slideIn 0.3s ease-out both; }
+  .animate-slideUp { animation: slideUp 0.3s ease-out both; }
+  .animate-countUp { animation: countUp 0.5s ease-out both; }
+  .card-hover { transition: all 0.25s cubic-bezier(0.4,0,0.2,1); }
+  .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+  .glass { background: rgba(13,21,38,0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.06); }
+  .glass-light { background: rgba(25,35,60,0.5); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.08); }
+
+  .tier-preferred { background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05)); border-left: 3px solid #10b981; }
+  .tier-approved { background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.05)); border-left: 3px solid #3b82f6; }
+  .tier-watchlist { background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(245,158,11,0.05)); border-left: 3px solid #f59e0b; }
+  .tier-atrisk { background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(239,68,68,0.05)); border-left: 3px solid #ef4444; }
+
+  .tooltip-custom { 
+    background: rgba(13,21,38,0.95) !important; 
+    border: 1px solid rgba(255,255,255,0.1) !important; 
+    border-radius: 8px !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important;
+  }
+
+  .recharts-default-tooltip { background: rgba(13,21,38,0.95) !important; border: 1px solid rgba(255,255,255,0.1) !important; border-radius: 8px !important; }
+  .recharts-tooltip-label { color: #94a3b8 !important; }
+  .recharts-tooltip-item { color: #e2e8f0 !important; }
+
+  /* Toast styles */
+  .toast-enter { animation: toastIn 0.35s cubic-bezier(0.4,0,0.2,1) forwards; }
+  .toast-exit { animation: toastOut 0.3s ease-in forwards; }
+
+  /* Light theme overrides */
+  body.light-theme { background: #f0f4f8; color: #1e293b; }
+  .light-theme ::-webkit-scrollbar-track { background: #e2e8f0; }
+  .light-theme ::-webkit-scrollbar-thumb { background: #94a3b8; }
+  .light-theme .glass { background: rgba(255,255,255,0.8); border-color: rgba(0,0,0,0.08); backdrop-filter: blur(12px); }
+  .light-theme .glass-light { background: rgba(240,244,248,0.8); border-color: rgba(0,0,0,0.06); }
+  .light-theme .tier-preferred { background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(16,185,129,0.03)); }
+  .light-theme .tier-approved { background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(59,130,246,0.03)); }
+  .light-theme .tier-watchlist { background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(245,158,11,0.03)); }
+  .light-theme .tier-atrisk { background: linear-gradient(135deg, rgba(239,68,68,0.1), rgba(239,68,68,0.03)); }
+  .light-theme .recharts-default-tooltip { background: rgba(255,255,255,0.95) !important; border-color: rgba(0,0,0,0.1) !important; }
+  .light-theme .recharts-tooltip-label { color: #475569 !important; }
+  .light-theme .recharts-tooltip-item { color: #1e293b !important; }
+
+  /* Geo map */
+  .geo-bubble { transition: all 0.3s ease; cursor: pointer; }
+  .geo-bubble:hover { filter: brightness(1.3); }
+
+  /* Pagination */
+  .page-btn { transition: all 0.2s; }
+  .page-btn:hover { background: rgba(51,145,255,0.2); }
+  .page-btn.active { background: rgba(51,145,255,0.3); color: #3391ff; }
+
+  /* Heatmap cell */
+  .heatmap-cell { transition: all 0.2s; border-radius: 6px; }
+  .heatmap-cell:hover { transform: scale(1.08); z-index: 10; }
+
+  /* What-If panel */
+  .whatif-panel { transition: max-height 0.4s ease, opacity 0.3s ease; overflow: hidden; }
+
+  /* Vendor card */
+  .vendor-card { transition: all 0.25s cubic-bezier(0.4,0,0.2,1); }
+  .vendor-card:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+
+  input[type="range"] { -webkit-appearance: none; height: 6px; border-radius: 3px; outline: none; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #3391ff; cursor: pointer; border: 2px solid #0d1526; }
+  .light-theme input[type="range"]::-webkit-slider-thumb { border-color: #f0f4f8; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useMemo, useCallback, useEffect, useRef, createContext, useContext } = React;
+const {
+  ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar,
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Cell,
+  PieChart, Pie, LineChart, Line, ComposedChart, Area, ReferenceLine,
+} = Recharts;
+
+// ─────────────────────── SEED DATA (LOADED FROM API) ───────────────────────
+const API_BASE = '';
+let RAW_VENDORS = [];
+
+// ─────────────────────── CONSTANTS ───────────────────────
+const DEPT_FULL = { EM:"Electrical Machines", TUR:"Turbines", FAB:"Fabrication", SER:"Services", CN:"Consumables", BOI:"Boiler" };
+const DEPT_COLORS = { EM:"#3b82f6", TUR:"#8b5cf6", FAB:"#f59e0b", SER:"#10b981", CN:"#ec4899", BOI:"#06b6d4" };
+const AXES = ["Quality","Delivery","Cost Stability","Compliance","Responsiveness"];
+const AXIS_SHORT = ["QUA","DEL","CST","CMP","RSP"];
+
+const CRIT_WEIGHTS = {
+  1: { Quality:0.35, Delivery:0.30, Compliance:0.20, "Cost Stability":0.10, Responsiveness:0.05 },
+  2: { Quality:0.25, Delivery:0.25, Compliance:0.20, "Cost Stability":0.20, Responsiveness:0.10 },
+  3: { Quality:0.20, Delivery:0.25, "Cost Stability":0.30, Responsiveness:0.15, Compliance:0.10 },
+};
+
+const PERF_TIERS = [
+  { name:"Preferred", min:85, color:"#10b981", bg:"rgba(16,185,129,0.15)" },
+  { name:"Approved", min:65, color:"#3b82f6", bg:"rgba(59,130,246,0.15)" },
+  { name:"Watchlist", min:45, color:"#f59e0b", bg:"rgba(245,158,11,0.15)" },
+  { name:"At Risk", min:0, color:"#ef4444", bg:"rgba(239,68,68,0.15)" },
+];
+
+const QUARTER_LABELS = ["Q1 FY24","Q2 FY24","Q3 FY24","Q4 FY24","Q1 FY25","Q2 FY25","Q3 FY25","Q4 FY25"];
+
+const COUNTRY_FLAGS = { 'INDIA':'🇮🇳','CHINA':'🇨🇳','GERMANY':'🇩🇪','JAPAN':'🇯🇵','FRANCE':'🇫🇷','ITALY':'🇮🇹','SWITZERLAND':'🇨🇭','CZECH REPUBLIC':'🇨🇿','FINLAND':'🇫🇮','RUSSIA':'🇷🇺','THE NETHERLANDS':'🇳🇱','HUNGARY':'🇭🇺','SOUTH KOREA':'🇰🇷','HONG KONG':'🇭🇰','USA':'🇺🇸','UNITED KINGDOM':'🇬🇧','AUSTRIA':'🇦🇹','IRELAND':'🇮🇪','SINGAPORE':'🇸🇬' };
+const COUNTRY_GEO = { 'USA':{x:21.7, y:21.8}, 'RUSSIA':{x:73.1, y:11.8}, 'CHINA':{x:75.5, y:21.4}, 'SOUTH KOREA':{x:83.2, y:21.6}, 'INDIA':{x:71.5, y:28.3}, 'IRELAND':{x:45.6, y:17.7}, 'FINLAND':{x:53.8, y:12.6}, 'FRANCE':{x:48.2, y:20.2}, 'THE NETHERLANDS':{x:49.1, y:18.2}, 'GERMANY':{x:50.5, y:18.6}, 'SWITZERLAND':{x:49.9, y:20.2}, 'CZECH REPUBLIC':{x:51.8, y:19.1}, 'AUSTRIA':{x:51.4, y:19.9}, 'HUNGARY':{x:53.0, y:20.0}, 'ITALY':{x:51.2, y:21.8}, 'UNITED KINGDOM':{x:47.1, y:17.3}, 'HONG KONG':{x:82.7, y:26.6}, 'SINGAPORE':{x:77.9, y:34.0}, 'JAPAN':{x:86.2, y:19.4} };
+
+const ITEMS_PER_PAGE = 20;
+
+// ─────────────────────── UTILITY FUNCTIONS ───────────────────────
+function seedHash(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) { h = ((h << 5) - h + str.charCodeAt(i)) | 0; }
+  return Math.abs(h);
+}
+
+function seededRandom(seed) {
+  let s = seed;
+  return function() { s = (s * 16807 + 0) % 2147483647; return (s - 1) / 2147483646; };
+}
+
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+// ─────────────────────── LOCALSTORAGE HOOK ───────────────────────
+function useLocalStorage(key, defaultValue) {
+  const [value, setValue] = useState(() => {
+    try {
+      const stored = localStorage.getItem('bhel_vrp_' + key);
+      return stored ? JSON.parse(stored) : defaultValue;
+    } catch { return defaultValue; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem('bhel_vrp_' + key, JSON.stringify(value)); } catch {}
+  }, [key, value]);
+  return [value, setValue];
+}
+
+// ─────────────────────── TOAST SYSTEM ───────────────────────
+const ToastContext = createContext(() => {});
+function useToast() { return useContext(ToastContext); }
+
+function ToastProvider({ children }) {
+  const [toasts, setToasts] = useState([]);
+  const addToast = useCallback((message, type = 'info') => {
+    const id = Date.now() + Math.random();
+    setToasts(prev => [...prev, { id, message, type, exiting: false }]);
+    setTimeout(() => {
+      setToasts(prev => prev.map(t => t.id === id ? { ...t, exiting: true } : t));
+      setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 300);
+    }, 3000);
+  }, []);
+
+  const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+  const colors = { success: 'border-emerald-500/40 bg-emerald-500/10', error: 'border-red-500/40 bg-red-500/10', warning: 'border-amber-500/40 bg-amber-500/10', info: 'border-bhel-500/40 bg-bhel-500/10' };
+
+  return (
+    <ToastContext.Provider value={addToast}>
+      {children}
+      <div className="fixed bottom-4 right-4 z-[9999] space-y-2 pointer-events-none" style={{maxWidth:380}}>
+        {toasts.map(t => (
+          <div key={t.id} className={`${t.exiting ? 'toast-exit' : 'toast-enter'} pointer-events-auto glass border ${colors[t.type]} rounded-xl px-4 py-3 flex items-center gap-3 shadow-2xl`}>
+            <span className="text-lg">{icons[t.type]}</span>
+            <p className="text-sm text-slate-200 font-medium flex-1">{t.message}</p>
+          </div>
+        ))}
+      </div>
+    </ToastContext.Provider>
+  );
+}
+
+// ─────────────────────── EXPORT UTILITIES ───────────────────────
+function exportCSV(vendors, filename) {
+  const headers = ['V-Code','Name','City','Country','Departments','Criticality Tier','Composite Score','Performance Tier','Quality','Delivery','Cost Stability','Compliance','Responsiveness'];
+  const rows = vendors.map(v => [v.vCode, v.name, v.city, v.country, v.departments.join(';'), 'Tier '+v.criticalityTier, v.compositeScore, v.performanceTier, v.scores.Quality, v.scores.Delivery, v.scores['Cost Stability'], v.scores.Compliance, v.scores.Responsiveness]);
+  const csv = [headers, ...rows].map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = filename || 'bhel_vendors.csv'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportJSON(vendors, filename) {
+  const data = vendors.map(v => ({ vCode: v.vCode, name: v.name, city: v.city, country: v.country, departments: v.departments, criticalityTier: v.criticalityTier, compositeScore: v.compositeScore, performanceTier: v.performanceTier, scores: v.scores, quarterlyHistory: v.quarterlyHistory, riskFlags: v.riskFlags }));
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = filename || 'bhel_vendors.json'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).catch(() => {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+  });
+}
+
+// ─────────────────────── CRITICALITY HEURISTIC ───────────────────────
+const TIER1_KW = ["forg","cast","steel","erzhong","heavy industr","heavy machiner","saarschmiede","buderus","fucine","pilsen","omz","metallurg","edelstahl","kobe steel","sumitomo","aubert","duval","turbo machiner","kalyani carpenter","ismt","bharat heavy plate"];
+const TIER2_KW = ["fab","engineer","pump","valve","boiler","pipe","weld","insul","acoustic","separator","compressor","thermax","siemens","abb","yokogawa","emerson","dresser","kirloskar","spring support","boll & kirch","hydac","lisega","bomafa","elwa","tube","metal"];
+
+function inferCriticality(name, depts) {
+  const nl = name.toLowerCase();
+  const hasTier1Dept = depts.includes("EM") || depts.includes("TUR");
+  if (TIER1_KW.some(kw => nl.includes(kw))) return 1;
+  if (hasTier1Dept && !depts.includes("CN") && !depts.includes("SER")) return 1;
+  if (TIER2_KW.some(kw => nl.includes(kw))) return 2;
+  if (depts.includes("FAB") || depts.includes("BOI")) return 2;
+  return 3;
+}
+
+// ─────────────────────── BUILD VENDOR MODEL ───────────────────────
+function buildVendors(savedOverrides, customRaw = []) {
+  const map = new Map();
+  RAW_VENDORS.concat(customRaw).forEach(r => {
+    const existing = map.get(r.vCode);
+    if (existing) {
+      if (!existing.departments.includes(r.dept)) existing.departments.push(r.dept);
+      if (r.city && !existing.cities.includes(r.city)) existing.cities.push(r.city);
+    } else {
+      map.set(r.vCode, {
+        vCode: r.vCode, name: r.name, city: r.city, cities: [r.city], country: r.country,
+        departments: [r.dept], criticalityTier: 1, criticalityOverride: null,
+        scores: {}, quarterlyHistory: [], compositeScore: 0, performanceTier: "", riskFlags: [],
+      });
+    }
+  });
+
+  const vendors = Array.from(map.values());
+  vendors.forEach(v => {
+    v.criticalityTier = inferCriticality(v.name, v.departments);
+    // Apply saved overrides
+    if (savedOverrides && savedOverrides[v.vCode]) {
+      v.criticalityTier = savedOverrides[v.vCode];
+      v.criticalityOverride = savedOverrides[v.vCode];
+    }
+
+    const rng = seededRandom(seedHash(v.vCode + v.name));
+    const base = v.criticalityTier === 1 ? 65 : v.criticalityTier === 2 ? 55 : 50;
+    const spread = v.criticalityTier === 1 ? 30 : 40;
+
+    AXES.forEach(axis => {
+      let val = base + rng() * spread;
+      if (v.country === "GERMANY" || v.country === "JAPAN") val = clamp(val + 8, 0, 100);
+      if (v.country === "ITALY" || v.country === "SWITZERLAND") val = clamp(val + 5, 0, 100);
+      if (axis === "Quality" && v.criticalityTier === 1) val = clamp(val + 5, 0, 100);
+      v.scores[axis] = Math.round(val * 10) / 10;
+    });
+
+    v.quarterlyHistory = QUARTER_LABELS.map((q, i) => {
+      const drift = (rng() - 0.5) * 12;
+      const composite = AXES.reduce((sum, ax) => {
+        const w = CRIT_WEIGHTS[v.criticalityTier][ax];
+        return sum + (v.scores[ax] + drift + (rng() - 0.5) * 8) * w;
+      }, 0);
+      return { quarter: q, score: clamp(Math.round(composite * 10) / 10, 20, 100) };
+    });
+
+    const weights = CRIT_WEIGHTS[v.criticalityTier];
+    v.compositeScore = Math.round(AXES.reduce((s, ax) => s + v.scores[ax] * weights[ax], 0) * 10) / 10;
+    v.performanceTier = PERF_TIERS.find(t => v.compositeScore >= t.min).name;
+
+    const threshold = v.criticalityTier === 1 ? 65 : 55;
+    let consecutive = 0;
+    v.quarterlyHistory.forEach(qh => {
+      if (qh.score < threshold) consecutive++; else consecutive = 0;
+    });
+    if (consecutive >= 2) v.riskFlags.push("2+ quarters below threshold — auto-flagged for review");
+
+    v.hasAnomaly = false;
+    if (v.quarterlyHistory.length >= 2) {
+      const lastQ = v.quarterlyHistory[v.quarterlyHistory.length - 1].score;
+      const prevQ = v.quarterlyHistory[v.quarterlyHistory.length - 2].score;
+      if (prevQ - lastQ > 15) {
+        v.riskFlags.push("Anomaly: Score dropped >15 points quarter-over-quarter");
+        v.hasAnomaly = true;
+      }
+    }
+
+    if (v.country !== "INDIA" && v.criticalityTier === 1) {
+      v.riskFlags.push("Foreign Tier 1 supplier — single-source risk");
+    }
+  });
+
+  return vendors;
+}
+
+// ─────────────────────── RISK COMPUTATION ───────────────────────
+function computeConcentrationRisks(vendors) {
+  const tier1 = vendors.filter(v => v.criticalityTier === 1);
+  const countryCount = {};
+  tier1.forEach(v => { countryCount[v.country] = (countryCount[v.country] || 0) + 1; });
+  const total = tier1.length;
+  const risks = [];
+  Object.entries(countryCount).forEach(([country, count]) => {
+    const pct = (count / total) * 100;
+    if (pct > 40 && country !== "INDIA") {
+      risks.push({ country, count, pct: Math.round(pct), total });
+    }
+  });
+  return { countryCount, total, risks };
+}
+
+// ─────────────────────── HELPER COMPONENTS ───────────────────────
+function PerfBadge({ tier, small }) {
+  const t = PERF_TIERS.find(p => p.name === tier) || PERF_TIERS[3];
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-full font-semibold ${small ? 'px-2 py-0.5 text-[10px]' : 'px-3 py-1 text-xs'}`}
+      style={{ background: t.bg, color: t.color, border: `1px solid ${t.color}30` }}>
+      <span className="w-1.5 h-1.5 rounded-full" style={{ background: t.color }}></span>
+      {tier}
+    </span>
+  );
+}
+
+function CritBadge({ tier, small }) {
+  const labels = { 1:"Mission Critical", 2:"Important", 3:"Routine" };
+  const colors = { 1:{ bg:"rgba(239,68,68,0.12)", c:"#f87171", b:"#f8717120" }, 2:{ bg:"rgba(245,158,11,0.12)", c:"#fbbf24", b:"#fbbf2420" }, 3:{ bg:"rgba(148,163,184,0.12)", c:"#94a3b8", b:"#94a3b820" } };
+  const cl = colors[tier];
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-full font-medium ${small ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-xs'}`}
+      style={{ background: cl.bg, color: cl.c, border: `1px solid ${cl.b}` }}>
+      T{tier} · {labels[tier]}
+    </span>
+  );
+}
+
+function DeptTag({ dept }) {
+  return (
+    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold tracking-wider"
+      style={{ background: DEPT_COLORS[dept] + '20', color: DEPT_COLORS[dept] }}>
+      {dept}
+    </span>
+  );
+}
+
+function ScoreRing({ score, size=48, stroke=4, tooltip="", vendor, adminWeights }) {
+  let finalTooltip = tooltip;
+  if (vendor && adminWeights) {
+    const w = adminWeights[vendor.criticalityTier];
+    const breakdown = ["Quality", "Delivery", "Cost Stability", "Compliance", "Responsiveness"]
+      .map(ax => `${ax.substring(0,3)}(${vendor.scores[ax]}×${Math.round(w[ax]*100)}%)`)
+      .join(' + ');
+    finalTooltip = `Score Breakdown: ${breakdown} = ${score}`;
+  }
+  const r = (size - stroke) / 2;
+  const circ = 2 * Math.PI * r;
+  const offset = circ * (1 - score / 100);
+  const tier = PERF_TIERS.find(t => score >= t.min);
+  return (
+    <div className="relative group inline-flex items-center justify-center">
+      <svg width={size} height={size} className="transform -rotate-90">
+        <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={stroke}/>
+        <circle cx={size/2} cy={size/2} r={r} fill="none" stroke={tier.color} strokeWidth={stroke}
+          strokeDasharray={circ} strokeDashoffset={offset} strokeLinecap="round"
+          style={{ transition: 'stroke-dashoffset 0.8s ease' }}/>
+        <text x={size/2} y={size/2} textAnchor="middle" dominantBaseline="central" fill={tier.color}
+          fontSize={size * 0.28} fontWeight="700" className="rotate-90" style={{ transformOrigin:'center' }}>
+          {Math.round(score)}
+        </text>
+      </svg>
+      {finalTooltip && (
+        <div className="absolute top-full mt-2 w-max max-w-[240px] left-1/2 -translate-x-1/2 z-[100] bg-[#0d1526] border border-white/10 text-slate-300 text-[10px] p-2.5 rounded-lg shadow-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none break-words whitespace-normal text-center leading-relaxed font-mono tracking-tight">
+          {finalTooltip}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AnimatedCounter({ value, duration = 800 }) {
+  const [display, setDisplay] = useState(0);
+  const numVal = typeof value === 'string' ? parseInt(value) : value;
+  useEffect(() => {
+    if (isNaN(numVal)) { setDisplay(value); return; }
+    let start = null;
+    const animate = (ts) => {
+      if (!start) start = ts;
+      const progress = Math.min((ts - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(numVal * eased));
+      if (progress < 1) requestAnimationFrame(animate);
+    };
+    requestAnimationFrame(animate);
+  }, [numVal, duration]);
+  return display;
+}
+
+function Sparkline({ data, width=60, height=20, color='#3391ff' }) {
+  if (!data || data.length < 2) return null;
+  const max = Math.max(...data);
+  const min = Math.min(...data);
+  const range = max - min || 1;
+  const points = data.map((v, i) =>
+    `${(i / (data.length - 1)) * width},${height - ((v - min) / range) * (height - 2) - 1}`
+  ).join(' ');
+  const trend = data[data.length - 1] - data[0];
+  return (
+    <div className="inline-flex items-center gap-1.5">
+      <svg width={width} height={height}>
+        <polyline points={points} fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <span className={`text-[9px] font-bold ${trend >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+        {trend >= 0 ? '↑' : '↓'}{Math.abs(Math.round(trend))}
+      </span>
+    </div>
+  );
+}
+
+// ─────────────────────── MAIN APP ───────────────────────
+function App() {
+  // ─── DATA LOADING STATE ───
+  const [dataLoaded, setDataLoaded] = useState(false);
+  const [loadError, setLoadError] = useState(null);
+
+  const [critOverrides, setCritOverrides] = useLocalStorage('critOverrides', {});
+  const [customVendorsRaw, setCustomVendorsRaw] = useLocalStorage('customVendorsRaw', []);
+  const [droppedVendorCodes, setDroppedVendorCodes] = useLocalStorage('droppedVendorCodes', []);
+  const [vendors, setVendors] = useState([]);
+  const [view, setView] = useState("dashboard");
+  const [selectedVendor, setSelectedVendor] = useState(null);
+  const [compareList, setCompareList] = useState([]);
+  const [filters, setFilters] = useState({ dept:"ALL", country:"ALL", critTier:"ALL", perfTier:"ALL", search:"" });
+  const [sortCol, setSortCol] = useState("compositeScore");
+  const [sortDir, setSortDir] = useState("desc");
+  const [adminWeights, setAdminWeights] = useLocalStorage('adminWeights', JSON.parse(JSON.stringify(CRIT_WEIGHTS)));
+  const [vendorNotes, setVendorNotes] = useLocalStorage('vendorNotes', {});
+  const [auditHistory, setAuditHistory] = useLocalStorage('auditHistory', [
+    { timestamp: new Date(Date.now() - 86400000 * 3).toISOString(), user: "System", action: "Initial weights loaded" }
+  ]);
+  const [isNavigating, setIsNavigating] = useState(false);
+  const [showCmdK, setShowCmdK] = useState(false);
+  const [theme, setTheme] = useLocalStorage('theme', 'dark');
+  const [dirViewMode, setDirViewMode] = useLocalStorage('dirViewMode', 'table');
+  const [currentPage, setCurrentPage] = useState(1);
+
+  // Apply theme to body
+  useEffect(() => {
+    document.body.className = theme === 'light' ? 'light-theme' : '';
+  }, [theme]);
+
+  // ─── FETCH VENDOR DATA FROM API ON MOUNT ───
+  const fetchVendorData = useCallback(() => {
+    setLoadError(null);
+    fetch(API_BASE + '/api/vendors')
+      .then(res => {
+        if (!res.ok) throw new Error(`API responded with status ${res.status}`);
+        return res.json();
+      })
+      .then(data => {
+        RAW_VENDORS = data.vendors || data;
+        let initial = buildVendors(critOverrides, customVendorsRaw);
+        try {
+          const dv = JSON.parse(localStorage.getItem('bhel_vrp_droppedVendorCodes') || '[]');
+          if (dv.length) initial = initial.filter(v => !dv.includes(v.vCode));
+        } catch {}
+        setVendors(initial);
+        setDataLoaded(true);
+      })
+      .catch(err => {
+        console.error('Failed to fetch vendor data:', err);
+        setLoadError(err.message || 'Failed to connect to API');
+      });
+  }, [critOverrides, customVendorsRaw]);
+
+  useEffect(() => { fetchVendorData(); }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+  }, []);
+
+  const toast = useToast();
+  const [isAddingVendor, setIsAddingVendor] = useState(false);
+
+  const handleAddVendor = useCallback((vData) => {
+    const rawRows = vData.depts.map(d => ({
+      vCode: vData.vCode, name: vData.name, city: vData.city, country: vData.country, dept: d
+    }));
+    setCustomVendorsRaw(prev => {
+      const updated = [...prev, ...rawRows];
+      const newVendors = buildVendors(critOverrides, updated).filter(v => v.vCode === vData.vCode);
+      if (newVendors.length > 0) {
+        setVendors(vList => [...vList.filter(v => v.vCode !== vData.vCode), newVendors[0]]);
+        setAuditHistory(a => [{
+          timestamp: new Date().toISOString(), user: "Current User",
+          action: `Added vendor ${newVendors[0].name} (V-${newVendors[0].vCode})`
+        }, ...a]);
+        toast('Vendor added successfully', 'success');
+      }
+      return updated;
+    });
+    setIsAddingVendor(false);
+  }, [critOverrides, toast, setCustomVendorsRaw, setAuditHistory]);
+
+  const handleDropVendor = useCallback((vCode) => {
+    if (!window.confirm("Are you sure you want to drop this vendor?")) return;
+    const target = vendors.find(v => v.vCode === vCode);
+    setVendors(prev => prev.filter(v => v.vCode !== vCode));
+    setDroppedVendorCodes(prev => [...prev, vCode]);
+    setAuditHistory(prev => [{
+      timestamp: new Date().toISOString(), user: "Current User",
+      action: `Dropped vendor ${target ? target.name : vCode} (V-${vCode})`
+    }, ...prev]);
+    if (selectedVendor && selectedVendor.vCode === vCode) {
+      handleSetView("directory");
+    }
+    toast('Vendor dropped successfully', 'success');
+  }, [vendors, selectedVendor, handleSetView, toast, setDroppedVendorCodes, setAuditHistory]);
+
+  const handleSetView = useCallback((newView) => {
+    if (view === newView) return;
+    setIsNavigating(true);
+    setCurrentPage(1);
+    setTimeout(() => { setView(newView); setIsNavigating(false); }, 250);
+  }, [view]);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); setShowCmdK(true); }
+      if (e.key === 'Escape') { setShowCmdK(false); }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const countries = useMemo(() => [...new Set(vendors.map(v => v.country))].sort(), [vendors]);
+  const depts = Object.keys(DEPT_FULL);
+
+  const filteredVendors = useMemo(() => {
+    let vl = vendors;
+    if (filters.dept !== "ALL") vl = vl.filter(v => v.departments.includes(filters.dept));
+    if (filters.country !== "ALL") vl = vl.filter(v => v.country === filters.country);
+    if (filters.critTier !== "ALL") vl = vl.filter(v => v.criticalityTier === parseInt(filters.critTier));
+    if (filters.perfTier !== "ALL") vl = vl.filter(v => v.performanceTier === filters.perfTier);
+    if (filters.search) {
+      const q = filters.search.toLowerCase();
+      vl = vl.filter(v => v.name.toLowerCase().includes(q) || v.vCode.includes(q) || v.city.toLowerCase().includes(q));
+    }
+    const dir = sortDir === "asc" ? 1 : -1;
+    vl = [...vl].sort((a, b) => {
+      if (sortCol === "compositeScore") return (a.compositeScore - b.compositeScore) * dir;
+      if (sortCol === "criticalityTier") return (a.criticalityTier - b.criticalityTier) * dir;
+      const av = a[sortCol] || "", bv = b[sortCol] || "";
+      return (typeof av === "string" ? av.localeCompare(bv) : av - bv) * dir;
+    });
+    return vl;
+  }, [vendors, filters, sortCol, sortDir]);
+
+  const stats = useMemo(() => {
+    const total = vendors.length;
+    const preferred = vendors.filter(v => v.performanceTier === "Preferred").length;
+    const watchlist = vendors.filter(v => v.performanceTier === "Watchlist").length;
+    const atRisk = vendors.filter(v => v.performanceTier === "At Risk").length;
+    const approved = vendors.filter(v => v.performanceTier === "Approved").length;
+    const tier1 = vendors.filter(v => v.criticalityTier === 1).length;
+    const countriesCount = new Set(vendors.map(v => v.country)).size;
+    const deptCounts = {};
+    depts.forEach(d => { deptCounts[d] = vendors.filter(v => v.departments.includes(d)).length; });
+    const perfDist = PERF_TIERS.map(t => ({ name:t.name, value:vendors.filter(v => v.performanceTier === t.name).length, color:t.color }));
+    const critDist = [1,2,3].map(t => ({ name: `Tier ${t}`, value: vendors.filter(v => v.criticalityTier === t).length }));
+    // Sparkline data: average composite per quarter
+    const avgByQuarter = QUARTER_LABELS.map((q, qi) => {
+      const scores = vendors.map(v => v.quarterlyHistory[qi] ? v.quarterlyHistory[qi].score : 0);
+      return scores.reduce((a,b) => a+b, 0) / scores.length;
+    });
+    return { total, preferred, watchlist, atRisk, approved, tier1, countriesCount, deptCounts, perfDist, critDist, avgByQuarter };
+  }, [vendors]);
+
+  const concRisk = useMemo(() => computeConcentrationRisks(vendors), [vendors]);
+
+  const openProfile = useCallback((v) => { setSelectedVendor(v); handleSetView("profile"); }, [handleSetView]);
+  const toggleCompare = useCallback((v) => {
+    setCompareList(prev => prev.find(c => c.vCode === v.vCode) ? prev.filter(c => c.vCode !== v.vCode) : prev.length < 4 ? [...prev, v] : prev);
+  }, []);
+
+  const updateCriticality = useCallback((vCode, newTier) => {
+    const targetVendor = vendors.find(v => v.vCode === vCode);
+    if (targetVendor) {
+      setAuditHistory(prev => [{
+        timestamp: new Date().toISOString(), user: "Current User",
+        action: `Criticality override: Tier ${targetVendor.criticalityTier} → Tier ${newTier} for ${targetVendor.name}`
+      }, ...prev]);
+    }
+    setCritOverrides(prev => ({ ...prev, [vCode]: newTier }));
+    setVendors(prev => prev.map(v => {
+      if (v.vCode !== vCode) return v;
+      const updated = { ...v, criticalityTier: newTier, criticalityOverride: newTier };
+      const weights = adminWeights[newTier];
+      updated.compositeScore = Math.round(AXES.reduce((s, ax) => s + updated.scores[ax] * weights[ax], 0) * 10) / 10;
+      updated.performanceTier = PERF_TIERS.find(t => updated.compositeScore >= t.min).name;
+      return updated;
+    }));
+    if (selectedVendor && selectedVendor.vCode === vCode) {
+      setSelectedVendor(prev => {
+        const updated = { ...prev, criticalityTier: newTier, criticalityOverride: newTier };
+        const weights = adminWeights[newTier];
+        updated.compositeScore = Math.round(AXES.reduce((s, ax) => s + updated.scores[ax] * weights[ax], 0) * 10) / 10;
+        updated.performanceTier = PERF_TIERS.find(t => updated.compositeScore >= t.min).name;
+        return updated;
+      });
+    }
+  }, [adminWeights, selectedVendor]);
+
+  const handleSort = useCallback((col) => {
+    setSortDir(prev => sortCol === col ? (prev === "asc" ? "desc" : "asc") : "desc");
+    setSortCol(col);
+  }, [sortCol]);
+
+  // Jump to directory with filter
+  const jumpToFiltered = useCallback((filterKey, filterValue) => {
+    setFilters(prev => ({ ...prev, [filterKey]: filterValue }));
+    setCurrentPage(1);
+    handleSetView("directory");
+  }, [handleSetView]);
+
+  // ─── NAV ───
+  const NavItem = ({ id, icon, label }) => (
+    <button onClick={() => handleSetView(id)}
+      className={`flex items-center gap-2.5 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 w-full text-left
+      ${view === id ? 'bg-bhel-700/30 text-bhel-300 shadow-lg shadow-bhel-900/20' : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'}`}>
+      <span className="text-lg">{icon}</span>{label}
+    </button>
+  );
+
+  const sidebarBg = theme === 'light'
+    ? 'linear-gradient(180deg,rgba(230,235,245,0.98),rgba(240,244,248,0.98))'
+    : 'linear-gradient(180deg,rgba(12,31,70,0.95),rgba(8,14,26,0.98))';
+  const mainBg = theme === 'light'
+    ? 'linear-gradient(135deg,#f0f4f8 0%,#e8ecf2 50%,#eef2f8 100%)'
+    : 'linear-gradient(135deg,#080e1a 0%,#0d1526 50%,#0c1a2e 100%)';
+
+  // ─── LOADING & ERROR STATES ───
+  if (!dataLoaded) {
+    const bg = theme === 'light'
+      ? 'linear-gradient(135deg,#f0f4f8 0%,#e8ecf2 50%,#eef2f8 100%)'
+      : 'linear-gradient(135deg,#080e1a 0%,#0d1526 50%,#0c1a2e 100%)';
+    return (
+      <div className="flex h-screen items-center justify-center" style={{ background: bg }}>
+        <div className="glass rounded-2xl p-10 max-w-md w-full text-center space-y-6 animate-fadeIn">
+          <div className="flex justify-center">
+            <img src="Bhel logo.jpg" alt="BHEL" className="w-16 h-16 object-contain rounded-xl bg-white p-2 shadow-lg" />
+          </div>
+          <div>
+            <h2 className={`text-lg font-bold mb-1 ${theme === 'light' ? 'text-slate-800' : 'text-white'}`}>BHEL VR&C</h2>
+            <p className="text-xs text-slate-500">Vendor Rating & Classification System</p>
+          </div>
+          {loadError ? (
+            <div className="space-y-4">
+              <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-4">
+                <p className="text-sm text-red-400 font-medium mb-1">Connection Failed</p>
+                <p className="text-xs text-red-400/70">{loadError}</p>
+              </div>
+              <p className="text-[11px] text-slate-500">Ensure the FastAPI server is running:</p>
+              <code className="block text-[11px] text-bhel-400 bg-bhel-950/50 rounded-lg px-4 py-2.5 font-mono">uvicorn main:app --reload</code>
+              <button onClick={fetchVendorData}
+                className="mt-2 px-6 py-2.5 bg-bhel-600 hover:bg-bhel-500 text-white text-sm font-semibold rounded-lg transition-all shadow-lg shadow-bhel-900/30">
+                Retry Connection
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <div className="flex justify-center gap-1.5">
+                {[0,1,2].map(i => (
+                  <div key={i} className="w-2.5 h-2.5 rounded-full bg-bhel-500"
+                    style={{ animation: `pulse-glow 1.2s ease-in-out ${i * 0.2}s infinite` }} />
+                ))}
+              </div>
+              <p className="text-sm text-slate-400">Loading vendor data from API...</p>
+              <div className="space-y-2 pt-2">
+                <div className="h-2 bg-white/5 rounded-full overflow-hidden">
+                  <div className="h-full bg-bhel-500/40 rounded-full" style={{ width: '60%', animation: 'shimmer 1.5s infinite', backgroundSize: '200% 100%', backgroundImage: 'linear-gradient(90deg, transparent, rgba(51,145,255,0.3), transparent)' }} />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`flex h-screen overflow-hidden ${theme === 'light' ? 'light-theme' : ''}`}>
+      {/* Sidebar */}
+      <aside className="w-64 flex-shrink-0 glass border-r border-white/[0.06] flex flex-col" style={{ background: sidebarBg }}>
+        <div className="px-5 py-5 border-b border-white/[0.06]">
+          <div className="flex items-center gap-3">
+            <img src="Bhel logo.jpg" alt="BHEL Logo" className="w-10 h-10 object-contain rounded bg-white p-1" />
+            <div>
+              <h1 className={`text-sm font-bold tracking-tight ${theme === 'light' ? 'text-slate-800' : 'text-white'}`}>BHEL VR&C</h1>
+              <p className="text-[10px] text-slate-500 font-medium">Vendor Rating System</p>
+            </div>
+          </div>
+        </div>
+        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+          <NavItem id="dashboard" icon="📊" label="Dashboard" />
+          <NavItem id="directory" icon="📋" label="Vendor Directory" />
+          <NavItem id="geography" icon="🌍" label="Geography" />
+          <NavItem id="profile" icon="👤" label="Vendor Profile" />
+          <NavItem id="compare" icon="⚖️" label="Comparison View" />
+          <NavItem id="admin" icon="⚙️" label="Scoring Config" />
+          <NavItem id="audit" icon="📜" label="Audit Log" />
+        </nav>
+        {compareList.length > 0 && (
+          <div className="px-3 pb-4">
+            <div className="glass-light rounded-lg p-3">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Compare ({compareList.length}/4)</span>
+                <button onClick={() => setCompareList([])} className="text-[10px] text-red-400 hover:text-red-300">Clear</button>
+              </div>
+              {compareList.map(v => (
+                <div key={v.vCode} className="text-[11px] text-slate-300 truncate py-0.5">{v.name.substring(0,25)}...</div>
+              ))}
+              <button onClick={() => handleSetView("compare")} className="mt-2 w-full text-[11px] bg-bhel-600/30 text-bhel-300 rounded py-1.5 hover:bg-bhel-600/50 transition-colors font-medium">
+                Compare Now →
+              </button>
+            </div>
+          </div>
+        )}
+        <div className="px-3 pb-4 space-y-2">
+          {/* Theme Toggle */}
+          <button onClick={toggleTheme} className="w-full glass-light rounded-lg p-2.5 flex items-center justify-between hover:bg-white/[0.06] transition-all">
+            <span className="text-[11px] text-slate-400 font-medium">{theme === 'dark' ? '🌙 Dark' : '☀️ Light'} Mode</span>
+            <div className={`w-9 h-5 rounded-full relative transition-colors ${theme === 'light' ? 'bg-bhel-500' : 'bg-slate-700'}`}>
+              <div className={`w-3.5 h-3.5 rounded-full bg-white absolute top-[3px] transition-transform ${theme === 'light' ? 'translate-x-[18px]' : 'translate-x-[3px]'}`}></div>
+            </div>
+          </button>
+          <div className="glass-light rounded-lg p-3 text-center">
+            <p className="text-[10px] text-slate-500">Real Data · {vendors.length} Vendors</p>
+            <p className="text-[10px] text-slate-600">{countries.length} Countries · {depts.length} Depts</p>
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 overflow-y-auto relative" style={{ background: mainBg }}>
+        {isNavigating ? (
+          <div className="absolute inset-0 p-6 space-y-6 animate-pulse">
+            <div className={`h-10 ${theme === 'light' ? 'bg-black/5' : 'bg-white/5'} rounded-lg w-1/3`}></div>
+            <div className="grid grid-cols-4 gap-4">
+              <div className={`h-24 ${theme === 'light' ? 'bg-black/5' : 'bg-white/5'} rounded-xl`}></div>
+              <div className={`h-24 ${theme === 'light' ? 'bg-black/5' : 'bg-white/5'} rounded-xl`}></div>
+              <div className={`h-24 ${theme === 'light' ? 'bg-black/5' : 'bg-white/5'} rounded-xl`}></div>
+              <div className={`h-24 ${theme === 'light' ? 'bg-black/5' : 'bg-white/5'} rounded-xl`}></div>
+            </div>
+            <div className={`h-96 ${theme === 'light' ? 'bg-black/5' : 'bg-white/5'} rounded-xl w-full`}></div>
+          </div>
+        ) : (
+          <>
+            {view === "dashboard" && <Dashboard stats={stats} vendors={vendors} concRisk={concRisk} openProfile={openProfile} handleSetView={handleSetView} adminWeights={adminWeights} theme={theme} jumpToFiltered={jumpToFiltered} />}
+            {view === "directory" && <Directory vendors={filteredVendors} filters={filters} setFilters={setFilters} countries={countries} openProfile={openProfile} toggleCompare={toggleCompare} compareList={compareList} handleSort={handleSort} sortCol={sortCol} sortDir={sortDir} adminWeights={adminWeights} theme={theme} viewMode={dirViewMode} setViewMode={setDirViewMode} currentPage={currentPage} setCurrentPage={setCurrentPage} onAddClick={() => setIsAddingVendor(true)} />}
+            {view === "geography" && <GeographyView vendors={vendors} theme={theme} jumpToFiltered={jumpToFiltered} openProfile={openProfile} />}
+            {view === "profile" && <Profile vendor={selectedVendor} vendors={vendors} openProfile={openProfile} updateCriticality={updateCriticality} adminWeights={adminWeights} theme={theme} vendorNotes={vendorNotes} setVendorNotes={setVendorNotes} onDropVendor={handleDropVendor} />}
+            {view === "compare" && <CompareView vendors={compareList} allVendors={vendors} toggleCompare={toggleCompare} theme={theme} />}
+            {view === "admin" && <AdminView weights={adminWeights} setWeights={setAdminWeights} vendors={vendors} setVendors={setVendors} setAuditHistory={setAuditHistory} theme={theme} />}
+            {view === "audit" && <AuditLogView logs={auditHistory} theme={theme} />}
+          </>
+        )}
+      </main>
+
+      {showCmdK && <CmdKModal vendors={vendors} onClose={() => setShowCmdK(false)} onSelect={(v) => { setShowCmdK(false); openProfile(v); }} />}
+      {isAddingVendor && <AddVendorModal onClose={() => setIsAddingVendor(false)} onAdd={handleAddVendor} countries={Object.keys(COUNTRY_FLAGS)} />}
+    </div>
+  );
+}
+
+// ─────────────────────── CMD-K MODAL ───────────────────────
+function CmdKModal({ vendors, onClose, onSelect }) {
+  const [q, setQ] = useState("");
+  const res = vendors.filter(v => v.name.toLowerCase().includes(q.toLowerCase()) || v.vCode.includes(q)).slice(0, 6);
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/60 backdrop-blur-sm animate-fadeIn" onClick={onClose}>
+      <div className="w-full max-w-lg bg-[#0d1526] border border-white/10 rounded-xl shadow-2xl overflow-hidden" onClick={e => e.stopPropagation()}>
+        <div className="p-4 border-b border-white/5 flex items-center">
+          <span className="text-slate-400 mr-3">🔍</span>
+          <input type="text" autoFocus placeholder="Search vendor by name or V-Code..." className="w-full bg-transparent text-white outline-none" value={q} onChange={e => setQ(e.target.value)} />
+          <div className="text-[10px] font-bold text-slate-500 bg-white/5 px-2 py-1 rounded">ESC</div>
+        </div>
+        <div className="p-2">
+          {res.length > 0 ? res.map(v => (
+            <div key={v.vCode} onClick={() => onSelect(v)} className="px-4 py-3 hover:bg-white/5 rounded-lg cursor-pointer flex justify-between items-center group">
+              <div>
+                <div className="text-sm font-medium text-slate-200 group-hover:text-white truncate">{v.name}</div>
+                <div className="text-[10px] text-slate-500 mt-0.5">V-{v.vCode} · {v.country}</div>
+              </div>
+              <div className="text-[10px] font-bold text-bhel-400 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                Jump <span className="bg-white/10 px-1.5 py-0.5 rounded">⏎</span>
+              </div>
+            </div>
+          )) : (
+            <div className="px-4 py-8 text-center text-sm text-slate-500">No vendors found matching "{q}"</div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────── AUDIT LOG ───────────────────────
+function AuditLogView({ logs, theme }) {
+  const toast = useToast();
+  return (
+    <div className="p-6">
+      <div className="flex items-center justify-between mb-6">
+        <h2 className={`text-xl font-bold ${theme === 'light' ? 'text-slate-800' : 'text-white'}`}>System Audit Log</h2>
+        <button onClick={() => { exportJSON([], 'bhel_audit_log.json'); toast('Audit log exported', 'success'); }}
+          className="text-xs text-bhel-400 hover:text-bhel-300 px-3 py-1.5 rounded-lg border border-bhel-700/30 hover:border-bhel-600/50 transition-all">
+          Export Log
+        </button>
+      </div>
+      <div className="glass rounded-xl overflow-hidden">
+        <table className="w-full text-left text-xs text-slate-300">
+          <thead>
+            <tr className="border-b border-white/[0.06] text-slate-400">
+              <th className="p-4">Timestamp</th><th className="p-4">User</th><th className="p-4">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {logs.map((l, i) => (
+              <tr key={i} className="border-b border-white/[0.04]">
+                <td className="p-4 font-mono">{new Date(l.timestamp).toLocaleString()}</td>
+                <td className="p-4">{l.user}</td>
+                <td className="p-4">{l.action}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════════════ DASHBOARD (ENHANCED) ═══════════════════════
+function Dashboard({ stats, vendors, concRisk, openProfile, handleSetView, adminWeights, theme, jumpToFiltered }) {
+  const tier1ByCountry = useMemo(() => {
+    return Object.entries(concRisk.countryCount)
+      .sort((a, b) => b[1] - a[1])
+      .map(([country, count]) => ({ country, count, pct: Math.round((count / concRisk.total) * 100) }));
+  }, [concRisk]);
+
+  const deptChartData = useMemo(() => {
+    return Object.entries(stats.deptCounts).map(([d, count]) => ({ name: d, fullName: DEPT_FULL[d], count, fill: DEPT_COLORS[d] }));
+  }, [stats]);
+
+  const topRiskVendors = useMemo(() => {
+    return vendors.filter(v => (v.criticalityTier === 1 && v.performanceTier === "Watchlist") || (v.criticalityTier === 1 && v.performanceTier === "At Risk"))
+      .sort((a, b) => a.compositeScore - b.compositeScore).slice(0, 5);
+  }, [vendors]);
+
+  // Score distribution histogram
+  const histogramData = useMemo(() => {
+    const buckets = [{r:'0–20',min:0,max:20},{r:'20–40',min:20,max:40},{r:'40–60',min:40,max:60},{r:'60–80',min:60,max:80},{r:'80–100',min:80,max:101}];
+    return buckets.map(b => ({
+      range: b.r, count: vendors.filter(v => v.compositeScore >= b.min && v.compositeScore < b.max).length,
+      color: b.min >= 80 ? '#10b981' : b.min >= 60 ? '#3b82f6' : b.min >= 40 ? '#f59e0b' : '#ef4444'
+    }));
+  }, [vendors]);
+
+  // Department health heatmap
+  const deptHeatmap = useMemo(() => {
+    return Object.keys(DEPT_FULL).map(dept => {
+      const dv = vendors.filter(v => v.departments.includes(dept));
+      const row = { dept, count: dv.length };
+      AXES.forEach(ax => { row[ax] = dv.length > 0 ? Math.round(dv.reduce((s, v) => s + v.scores[ax], 0) / dv.length) : 0; });
+      return row;
+    });
+  }, [vendors]);
+
+  const heatColor = (val) => {
+    if (val >= 80) return { bg: 'rgba(16,185,129,0.35)', text: '#10b981' };
+    if (val >= 65) return { bg: 'rgba(59,130,246,0.3)', text: '#3b82f6' };
+    if (val >= 50) return { bg: 'rgba(245,158,11,0.3)', text: '#f59e0b' };
+    return { bg: 'rgba(239,68,68,0.3)', text: '#ef4444' };
+  };
+
+  const CRIT_COLORS = ["#ef4444","#f59e0b","#64748b"];
+  const COUNTRY_COLORS = ["#3b82f6","#ef4444","#10b981","#f59e0b","#8b5cf6","#ec4899","#06b6d4","#84cc16","#f97316","#6366f1","#14b8a6","#e879f9","#22d3ee","#a3e635"];
+  const tc = theme === 'light' ? 'text-slate-800' : 'text-white';
+  const ts = theme === 'light' ? 'text-slate-500' : 'text-slate-400';
+
+  return (
+    <div className="p-6 space-y-6 animate-fadeIn">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className={`text-2xl font-bold ${tc}`}>Procurement Dashboard</h2>
+          <p className={`text-sm mt-1 ${ts}`}>Vendor performance overview · Cross-plant visibility</p>
+        </div>
+        <div className="flex items-center gap-2 text-xs text-slate-500">
+          <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+          Live Data · FY 2025
+        </div>
+      </div>
+
+      {/* Narrative Story Bar */}
+      <div className="bg-gradient-to-r from-bhel-900/80 to-transparent border-l-4 border-bhel-500 rounded-r-lg p-4 shadow-lg shadow-bhel-900/20">
+        <p className="text-sm font-medium text-slate-300">
+          <span className="text-bhel-400 font-bold mr-2">⚡ Intelligence Briefing:</span>
+          <span className={tc}>{stats.atRisk} vendors</span> are currently below performance threshold.
+          {tier1ByCountry[0] && <span> <strong>{tier1ByCountry[0].country}</strong> accounts for <strong>{tier1ByCountry[0].pct}%</strong> of critical Tier-1 supply, posing a potential concentration risk.</span>}
+        </p>
+      </div>
+
+      {/* Priority Alerts */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="glass rounded-xl p-5 card-hover relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-red-500/10 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
+          <h3 className={`text-sm font-semibold ${tc} mb-4 flex items-center gap-2`}><span className="text-red-400">🚨</span> Tier 1 Vendors Requiring Attention</h3>
+          {topRiskVendors.length === 0 ? (
+            <div className="flex items-center justify-center h-48 text-slate-500 text-sm">All Tier 1 vendors are performing adequately</div>
+          ) : (
+            <div className="space-y-2 relative z-10">
+              {topRiskVendors.map(v => (
+                <div key={v.vCode} onClick={() => openProfile(v)}
+                  className={`p-3 rounded-lg cursor-pointer transition-all hover:translate-x-1 ${v.performanceTier === 'At Risk' ? 'tier-atrisk' : 'tier-watchlist'}`}>
+                  <div className="flex items-center justify-between">
+                    <div className="flex-1 min-w-0">
+                      <p className={`text-sm font-medium ${tc} truncate`}>{v.name}</p>
+                      <div className="flex items-center gap-2 mt-1">
+                        <span className="text-[10px] text-slate-400">V-{v.vCode}</span>
+                        <span className="text-[10px] text-slate-500">·</span>
+                        <span className="text-[10px] text-slate-400">{v.country}</span>
+                        {v.riskFlags.length > 0 && <span className="text-[10px] text-red-400">· {v.riskFlags.length} risk flag(s)</span>}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <PerfBadge tier={v.performanceTier} small />
+                      <ScoreRing score={v.compositeScore} size={40} stroke={3} vendor={v} adminWeights={adminWeights} />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+          <button onClick={() => handleSetView("directory")} className="mt-4 w-full text-xs text-bhel-400 hover:text-bhel-300 transition-colors py-2 rounded-lg border border-bhel-700/30 hover:border-bhel-600/50">
+            View Full Vendor Directory →
+          </button>
+        </div>
+
+        <div className="glass rounded-xl p-5 card-hover relative overflow-hidden">
+          <div className="absolute bottom-0 left-0 w-40 h-40 bg-amber-500/10 rounded-full blur-3xl -ml-10 -mb-10 pointer-events-none"></div>
+          <div className="flex items-center justify-between mb-4 relative z-10">
+            <h3 className={`text-sm font-semibold ${tc} flex items-center gap-2`}><span>🌐</span> Tier 1 Vendors by Country</h3>
+            {concRisk.risks.length > 0 && (
+              <span className="px-2 py-1 rounded-full text-[10px] font-bold bg-red-500/15 text-red-400 border border-red-500/20 animate-pulse">⚠ Concentration Risk</span>
+            )}
+          </div>
+          <div className="relative z-10">
+            <ResponsiveContainer width="100%" height={230}>
+              <BarChart data={tier1ByCountry} layout="vertical" barSize={18}>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+                <XAxis type="number" tick={{ fill:'#64748b', fontSize:10 }} axisLine={false} tickLine={false} />
+                <YAxis type="category" dataKey="country" tick={{ fill:'#94a3b8', fontSize:10 }} width={110} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={{ background:'rgba(13,21,38,0.95)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:8 }}
+                  formatter={(v, n, p) => [`${v} vendors (${p.payload.pct}%)`, 'Count']} />
+                <Bar dataKey="count" radius={[0,6,6,0]}>
+                  {tier1ByCountry.map((d, i) => (
+                    <Cell key={i} fill={d.pct > 40 && d.country !== "INDIA" ? '#ef4444' : COUNTRY_COLORS[i % COUNTRY_COLORS.length]} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+          {concRisk.risks.map((r, i) => (
+            <div key={i} className="mt-2 p-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-xs text-red-300 relative z-10">
+              ⚠️ <strong>Supply Concentration Risk:</strong> {r.pct}% of Tier 1 vendors ({r.count}/{r.total}) are from {r.country}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* KPI Cards — now clickable with sparklines & animated counters */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-4">
+        {[
+          { label:"Total Vendors", value:stats.total, icon:"🏢", accent:"from-bhel-500/20 to-bhel-700/10", click: null },
+          { label:"Preferred", value:stats.preferred, pct: Math.round(stats.preferred/stats.total*100)+'%', icon:"✅", accent:"from-emerald-500/20 to-emerald-700/10", click: () => jumpToFiltered('perfTier','Preferred') },
+          { label:"Watchlist", value:stats.watchlist, pct: Math.round(stats.watchlist/stats.total*100)+'%', icon:"⚠️", accent:"from-amber-500/20 to-amber-700/10", click: () => jumpToFiltered('perfTier','Watchlist') },
+          { label:"At Risk", value:stats.atRisk, pct: Math.round(stats.atRisk/stats.total*100)+'%', icon:"🔴", accent:"from-red-500/20 to-red-700/10", click: () => jumpToFiltered('perfTier','At Risk') },
+          { label:"Tier 1 Critical", value:stats.tier1, icon:"🎯", accent:"from-purple-500/20 to-purple-700/10", click: () => jumpToFiltered('critTier','1') },
+          { label:"Countries", value:stats.countriesCount, icon:"🌍", accent:"from-teal-500/20 to-teal-700/10", click: () => handleSetView('geography') },
+        ].map((kpi, i) => (
+          <div key={i} className={`glass rounded-xl p-4 card-hover ${kpi.click ? 'cursor-pointer' : ''}`} onClick={kpi.click} style={{ animationDelay: `${i*60}ms` }}>
+            <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${kpi.accent} flex items-center justify-center text-sm mb-3`}>{kpi.icon}</div>
+            <p className={`text-2xl font-bold ${tc} animate-countUp`}><AnimatedCounter value={kpi.value} /></p>
+            <p className={`text-[11px] mt-0.5 ${ts}`}>{kpi.label}</p>
+            {kpi.pct && <p className="text-[10px] text-slate-500">{kpi.pct} of total</p>}
+            <div className="mt-2"><Sparkline data={stats.avgByQuarter} width={56} height={16} color={kpi.click ? '#3391ff' : '#64748b'} /></div>
+            {kpi.click && <p className="text-[9px] text-bhel-500/60 mt-1">Click to filter →</p>}
+          </div>
+        ))}
+      </div>
+
+      {/* Charts Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="glass rounded-xl p-5 card-hover">
+          <h3 className={`text-sm font-semibold ${tc} mb-4`}>Department-wise Vendors</h3>
+          <ResponsiveContainer width="100%" height={220}>
+            <BarChart data={deptChartData} barSize={28}>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+              <XAxis dataKey="name" tick={{ fill:'#94a3b8', fontSize:11 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill:'#64748b', fontSize:10 }} axisLine={false} tickLine={false} />
+              <Tooltip contentStyle={{ background:'rgba(13,21,38,0.95)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:8 }}
+                formatter={(value, name, props) => [value, DEPT_FULL[props.payload.name]]} />
+              <Bar dataKey="count" radius={[6,6,0,0]}>
+                {deptChartData.map((d, i) => <Cell key={i} fill={d.fill} />)}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="glass rounded-xl p-5 card-hover">
+          <h3 className={`text-sm font-semibold ${tc} mb-4`}>Performance Tier Distribution</h3>
+          <ResponsiveContainer width="100%" height={220}>
+            <PieChart>
+              <Pie data={stats.perfDist} cx="50%" cy="50%" innerRadius={55} outerRadius={85} paddingAngle={3} dataKey="value"
+                label={({ name, percent }) => `${name} ${(percent*100).toFixed(0)}%`}
+                labelLine={{ stroke:'rgba(255,255,255,0.15)' }}>
+                {stats.perfDist.map((d, i) => <Cell key={i} fill={d.color} />)}
+              </Pie>
+              <Tooltip contentStyle={{ background:'rgba(13,21,38,0.95)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:8 }} />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="glass rounded-xl p-5 card-hover">
+          <h3 className={`text-sm font-semibold ${tc} mb-4`}>Criticality Tier Breakdown</h3>
+          <ResponsiveContainer width="100%" height={220}>
+            <PieChart>
+              <Pie data={stats.critDist} cx="50%" cy="50%" innerRadius={55} outerRadius={85} paddingAngle={3} dataKey="value"
+                label={({ name, value }) => `${name} (${value})`}
+                labelLine={{ stroke:'rgba(255,255,255,0.15)' }}>
+                {stats.critDist.map((d, i) => <Cell key={i} fill={CRIT_COLORS[i]} />)}
+              </Pie>
+              <Tooltip contentStyle={{ background:'rgba(13,21,38,0.95)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:8 }} />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      {/* NEW: Score Histogram + Dept Heatmap */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="glass rounded-xl p-5 card-hover">
+          <h3 className={`text-sm font-semibold ${tc} mb-4`}>📊 Score Distribution Histogram</h3>
+          <ResponsiveContainer width="100%" height={200}>
+            <BarChart data={histogramData} barSize={40}>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+              <XAxis dataKey="range" tick={{ fill:'#94a3b8', fontSize:10 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill:'#64748b', fontSize:10 }} axisLine={false} tickLine={false} />
+              <Tooltip contentStyle={{ background:'rgba(13,21,38,0.95)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:8 }}
+                formatter={(v) => [v + ' vendors', 'Count']} />
+              <Bar dataKey="count" radius={[6,6,0,0]}>
+                {histogramData.map((d, i) => <Cell key={i} fill={d.color} />)}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="glass rounded-xl p-5 card-hover">
+          <h3 className={`text-sm font-semibold ${tc} mb-4`}>🔥 Department Health Matrix</h3>
+          <div className="overflow-x-auto">
+            <table className="w-full text-center">
+              <thead>
+                <tr>
+                  <th className="px-2 py-1.5 text-[10px] font-bold text-slate-500 text-left">Dept</th>
+                  {AXES.map(ax => <th key={ax} className="px-2 py-1.5 text-[10px] font-bold text-slate-500">{ax.substring(0,4)}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {deptHeatmap.map(row => (
+                  <tr key={row.dept}>
+                    <td className="px-2 py-1.5 text-left"><DeptTag dept={row.dept} /></td>
+                    {AXES.map(ax => {
+                      const hc = heatColor(row[ax]);
+                      return (
+                        <td key={ax} className="px-1 py-1">
+                          <div className="heatmap-cell mx-auto w-full py-1.5" style={{ background: hc.bg }}>
+                            <span className="text-xs font-bold" style={{ color: hc.text }}>{row[ax]}</span>
+                          </div>
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-[10px] text-slate-600 mt-2">Average axis score per department across all vendors</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────── ADD VENDOR MODAL ───────────────────────
+function AddVendorModal({ onClose, onAdd, countries }) {
+  const [formData, setFormData] = useState({ name: '', vCode: '', city: '', country: 'INDIA', depts: [] });
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!formData.name || !formData.vCode || !formData.city || formData.depts.length === 0) {
+      alert("Please fill all required fields and select at least one department.");
+      return;
+    }
+    onAdd(formData);
+  };
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
+      <div className="glass border border-white/10 rounded-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]">
+        <div className="p-5 border-b border-white/10 flex items-center justify-between">
+          <h2 className="text-lg font-bold text-white">Add New Vendor</h2>
+          <button onClick={onClose} className="text-slate-400 hover:text-white transition-colors">✕</button>
+        </div>
+        <div className="p-5 overflow-y-auto">
+          <form id="add-vendor-form" onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-xs text-slate-400 mb-1">Vendor Name</label>
+              <input type="text" value={formData.name} onChange={e=>setFormData({...formData, name:e.target.value})} className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-bhel-500/50 outline-none" required />
+            </div>
+            <div>
+              <label className="block text-xs text-slate-400 mb-1">V-Code (ID)</label>
+              <input type="text" value={formData.vCode} onChange={e=>setFormData({...formData, vCode:e.target.value})} className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-bhel-500/50 outline-none" required />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs text-slate-400 mb-1">City</label>
+                <input type="text" value={formData.city} onChange={e=>setFormData({...formData, city:e.target.value})} className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-bhel-500/50 outline-none" required />
+              </div>
+              <div>
+                <label className="block text-xs text-slate-400 mb-1">Country</label>
+                <select value={formData.country} onChange={e=>setFormData({...formData, country:e.target.value})} className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-bhel-500/50 outline-none">
+                  {countries.map(c => <option key={c} value={c} className="bg-slate-900">{c}</option>)}
+                </select>
+              </div>
+            </div>
+            <div>
+              <label className="block text-xs text-slate-400 mb-2">Departments (Select multiple)</label>
+              <div className="flex flex-wrap gap-2">
+                {Object.keys(DEPT_FULL).map(d => (
+                  <button type="button" key={d} onClick={() => {
+                    setFormData(prev => ({
+                      ...prev,
+                      depts: prev.depts.includes(d) ? prev.depts.filter(x => x !== d) : [...prev.depts, d]
+                    }));
+                  }} className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${formData.depts.includes(d) ? 'bg-bhel-600/30 border-bhel-500 text-bhel-300' : 'bg-white/5 border-white/10 text-slate-400 hover:bg-white/10'}`}>
+                    {d}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </form>
+        </div>
+        <div className="p-4 border-t border-white/10 flex justify-end gap-2 bg-black/20">
+          <button type="button" onClick={onClose} className="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 transition-all">Cancel</button>
+          <button type="submit" form="add-vendor-form" className="px-4 py-2 rounded-lg text-sm font-bold bg-bhel-600 hover:bg-bhel-500 text-white transition-all shadow-lg shadow-bhel-900/20">Add Vendor</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════════════ DIRECTORY (ENHANCED) ═══════════════════════
+function Directory({ vendors, filters, setFilters, countries, openProfile, toggleCompare, compareList, handleSort, sortCol, sortDir, adminWeights, theme, viewMode, setViewMode, currentPage, setCurrentPage, onAddClick }) {
+  const toast = useToast();
+  const totalPages = Math.ceil(vendors.length / ITEMS_PER_PAGE);
+  const paginatedVendors = vendors.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+  const tc = theme === 'light' ? 'text-slate-800' : 'text-white';
+  const ts = theme === 'light' ? 'text-slate-500' : 'text-slate-400';
+
+  const [showExportMenu, setShowExportMenu] = useState(false);
+
+  const SortHeader = ({ col, label, w }) => (
+    <th className={`px-3 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-slate-400 cursor-pointer hover:text-slate-200 transition-colors ${w || ''}`}
+      onClick={() => handleSort(col)}>
+      <div className="flex items-center gap-1">
+        {label}
+        {sortCol === col && <span className="text-bhel-400">{sortDir === 'asc' ? '↑' : '↓'}</span>}
+      </div>
+    </th>
+  );
+
+  return (
+    <div className="p-6 space-y-4 animate-fadeIn">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className={`text-2xl font-bold ${tc}`}>Vendor Directory</h2>
+          <p className={`text-sm mt-1 ${ts}`}>{vendors.length} vendors matching filters · Page {currentPage}/{totalPages || 1}</p>
+        </div>
+        <div className="flex items-center gap-2">
+          <button onClick={onAddClick} className="text-xs bg-bhel-600 hover:bg-bhel-500 text-white px-3 py-2 rounded-lg transition-all flex items-center gap-1.5 shadow-lg shadow-bhel-900/20 mr-2">
+            ➕ Add Vendor
+          </button>
+          {/* View toggle */}
+          <div className="glass rounded-lg p-1 flex">
+            <button onClick={() => setViewMode('table')} className={`px-3 py-1.5 rounded text-[11px] font-medium transition-all ${viewMode === 'table' ? 'bg-bhel-600/30 text-bhel-300' : 'text-slate-400 hover:text-slate-200'}`}>
+              ☰ Table
+            </button>
+            <button onClick={() => setViewMode('card')} className={`px-3 py-1.5 rounded text-[11px] font-medium transition-all ${viewMode === 'card' ? 'bg-bhel-600/30 text-bhel-300' : 'text-slate-400 hover:text-slate-200'}`}>
+              ▦ Cards
+            </button>
+          </div>
+          {/* Export */}
+          <div className="relative">
+            <button onClick={() => setShowExportMenu(!showExportMenu)}
+              className="text-xs text-bhel-400 hover:text-bhel-300 px-3 py-2 rounded-lg border border-bhel-700/30 hover:border-bhel-600/50 transition-all flex items-center gap-1.5">
+              📥 Export
+            </button>
+            {showExportMenu && (
+              <div className="absolute right-0 top-full mt-1 bg-[#0d1526] border border-white/10 rounded-lg shadow-2xl z-20 w-44 overflow-hidden">
+                <button onClick={() => { exportCSV(vendors, 'bhel_vendors.csv'); toast('CSV exported successfully', 'success'); setShowExportMenu(false); }}
+                  className="w-full text-left px-4 py-2.5 text-xs text-slate-300 hover:bg-white/5 transition-colors">📄 Export as CSV</button>
+                <button onClick={() => { exportJSON(vendors, 'bhel_vendors.json'); toast('JSON exported successfully', 'success'); setShowExportMenu(false); }}
+                  className="w-full text-left px-4 py-2.5 text-xs text-slate-300 hover:bg-white/5 transition-colors border-t border-white/5">📋 Export as JSON</button>
+                <button onClick={() => {
+                  const text = vendors.map(v => `${v.name} (V-${v.vCode}) — ${v.performanceTier} | Score: ${v.compositeScore}`).join('\n');
+                  copyToClipboard(text); toast('Copied to clipboard', 'success'); setShowExportMenu(false);
+                }} className="w-full text-left px-4 py-2.5 text-xs text-slate-300 hover:bg-white/5 transition-colors border-t border-white/5">📎 Copy Summary</button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Filters */}
+      <div className="glass rounded-xl p-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex-1 min-w-[200px]">
+            <input type="text" placeholder="Search by name, V-Code, or city..." value={filters.search}
+              onChange={e => setFilters(f => ({ ...f, search: e.target.value }))}
+              className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-bhel-500/50 focus:ring-1 focus:ring-bhel-500/20 transition-all" />
+          </div>
+          {[
+            { key:"dept", label:"Department", opts: Object.entries(DEPT_FULL).map(([k,v]) => ({ v:k, l:`${k} – ${v}` })) },
+            { key:"country", label:"Country", opts: countries.map(c => ({ v:c, l:c })) },
+            { key:"critTier", label:"Criticality", opts: [{v:"1",l:"T1 · Mission Critical"},{v:"2",l:"T2 · Important"},{v:"3",l:"T3 · Routine"}] },
+            { key:"perfTier", label:"Performance", opts: PERF_TIERS.map(t => ({ v:t.name, l:t.name })) },
+          ].map(f => (
+            <select key={f.key} value={filters[f.key]}
+              onChange={e => { setFilters(prev => ({ ...prev, [f.key]: e.target.value })); setCurrentPage(1); }}
+              className="bg-white/[0.04] border border-white/[0.08] rounded-lg px-3 py-2.5 text-sm text-slate-300 focus:outline-none focus:border-bhel-500/50 transition-all appearance-none cursor-pointer min-w-[140px]">
+              <option value="ALL" className="bg-slate-900">{f.label}</option>
+              {f.opts.map(o => <option key={o.v} value={o.v} className="bg-slate-900">{o.l}</option>)}
+            </select>
+          ))}
+          <button onClick={() => { setFilters({ dept:"ALL", country:"ALL", critTier:"ALL", perfTier:"ALL", search:"" }); setCurrentPage(1); }}
+            className="text-xs text-slate-500 hover:text-slate-300 transition-colors px-3 py-2.5">Clear All</button>
+        </div>
+      </div>
+
+      {/* Card View */}
+      {viewMode === 'card' ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          {paginatedVendors.map((v, i) => {
+            const isCompared = compareList.some(c => c.vCode === v.vCode);
+            return (
+              <div key={v.vCode+i} className="vendor-card glass rounded-xl p-4 cursor-pointer relative" onClick={() => openProfile(v)}>
+                <div className="flex items-start justify-between mb-3">
+                  <div className="flex-1 min-w-0">
+                    <p className={`text-sm font-semibold ${tc} truncate`} title={v.name}>{v.name}</p>
+                    <p className="text-[10px] text-slate-500 mt-0.5 font-mono">V-{v.vCode}</p>
+                  </div>
+                  <button onClick={(e) => { e.stopPropagation(); toggleCompare(v); }}
+                    className={`w-6 h-6 rounded-md border text-[10px] flex items-center justify-center transition-all flex-shrink-0 ml-2
+                    ${isCompared ? 'bg-bhel-600 border-bhel-500 text-white' : 'border-white/10 text-slate-500 hover:border-bhel-500/50'}`}>
+                    {isCompared ? '✓' : '+'}
+                  </button>
+                </div>
+                <div className="flex items-center gap-2 mb-3">
+                  <span className={`text-[11px] ${v.country === 'INDIA' ? 'text-slate-400' : 'text-amber-400'}`}>
+                    {COUNTRY_FLAGS[v.country] || '🌐'} {v.city}
+                  </span>
+                </div>
+                <div className="flex gap-1 flex-wrap mb-3">
+                  {v.departments.map(d => <DeptTag key={d} dept={d} />)}
+                </div>
+                <div className="flex items-center justify-between pt-3 border-t border-white/[0.06]">
+                  <div className="flex items-center gap-2">
+                    <ScoreRing score={v.compositeScore} size={36} stroke={3} />
+                    <div>
+                      <PerfBadge tier={v.performanceTier} small />
+                      <div className="mt-1"><CritBadge tier={v.criticalityTier} small /></div>
+                    </div>
+                  </div>
+                  {v.riskFlags.length > 0 && (
+                    <span className="text-[10px] text-red-400 bg-red-500/10 px-2 py-0.5 rounded-full">{v.riskFlags.length} ⚠</span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        /* Table View */
+        <div className="glass rounded-xl overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-white/[0.06]">
+                  <th className="px-3 py-3 w-10"></th>
+                  <SortHeader col="vCode" label="V-Code" />
+                  <SortHeader col="name" label="Vendor Name" />
+                  <SortHeader col="country" label="Country" />
+                  <th className="px-3 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-slate-400">Depts</th>
+                  <SortHeader col="criticalityTier" label="Criticality" />
+                  <SortHeader col="compositeScore" label="Score" />
+                  <th className="px-3 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-slate-400">Tier</th>
+                  <th className="px-3 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-slate-400">Flags</th>
+                </tr>
+              </thead>
+              <tbody>
+                {paginatedVendors.length === 0 ? (
+                  <tr><td colSpan="9" className="px-6 py-16 text-center text-slate-500">
+                    <p className="text-4xl mb-3">🔍</p>
+                    <p className={`text-sm font-medium mb-1 ${tc}`}>No vendors found</p>
+                    <p className="text-xs text-slate-500">Adjust your search or filters to see results.</p>
+                  </td></tr>
+                ) : paginatedVendors.map((v, i) => {
+                  const isCompared = compareList.some(c => c.vCode === v.vCode);
+                  return (
+                    <tr key={v.vCode + i} className="border-b border-white/[0.03] hover:bg-white/[0.02] transition-colors cursor-pointer group">
+                      <td className="px-3 py-2.5">
+                        <button onClick={(e) => { e.stopPropagation(); toggleCompare(v); }}
+                          className={`w-5 h-5 rounded border text-[10px] flex items-center justify-center transition-all
+                          ${isCompared ? 'bg-bhel-600 border-bhel-500 text-white' : 'border-white/10 text-transparent hover:border-bhel-500/50 hover:text-bhel-400'}`}>
+                          {isCompared ? '✓' : '+'}
+                        </button>
+                      </td>
+                      <td className="px-3 py-2.5 text-xs text-slate-400 font-mono" onClick={() => openProfile(v)}>{v.vCode}</td>
+                      <td className="px-3 py-2.5" onClick={() => openProfile(v)}>
+                        <p className={`text-sm font-medium group-hover:text-bhel-300 transition-colors truncate max-w-[280px] ${tc}`} title={v.name}>{v.name}</p>
+                        <p className="text-[10px] text-slate-500">{v.city}</p>
+                      </td>
+                      <td className="px-3 py-2.5" onClick={() => openProfile(v)}>
+                        <span className={`text-xs ${v.country === 'INDIA' ? 'text-slate-400' : 'text-amber-400'}`}>
+                          {COUNTRY_FLAGS[v.country] || '🌐'} {v.country}
+                        </span>
+                      </td>
+                      <td className="px-3 py-2.5" onClick={() => openProfile(v)}>
+                        <div className="flex gap-1 flex-wrap">{v.departments.map(d => <DeptTag key={d} dept={d} />)}</div>
+                      </td>
+                      <td className="px-3 py-2.5" onClick={() => openProfile(v)}><CritBadge tier={v.criticalityTier} small /></td>
+                      <td className="px-3 py-2.5" onClick={() => openProfile(v)}>
+                        <div className="flex items-center gap-2">
+                          <ScoreRing score={v.compositeScore} size={32} stroke={2.5} vendor={v} adminWeights={adminWeights} />
+                          <span className="text-xs text-slate-300 font-semibold">{v.compositeScore}</span>
+                        </div>
+                      </td>
+                      <td className="px-3 py-2.5" onClick={() => openProfile(v)}><PerfBadge tier={v.performanceTier} small /></td>
+                      <td className="px-3 py-2.5" onClick={() => openProfile(v)}>
+                        {v.riskFlags.length > 0 && (
+                          <span className="text-[10px] text-red-400 bg-red-500/10 px-2 py-0.5 rounded-full">{v.riskFlags.length} ⚠</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-center gap-2 pt-2">
+          <button onClick={() => setCurrentPage(p => Math.max(1, p-1))} disabled={currentPage === 1}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${currentPage === 1 ? 'text-slate-600 cursor-not-allowed' : 'text-slate-300 hover:bg-white/5'}`}>
+            ← Prev
+          </button>
+          {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
+            let page;
+            if (totalPages <= 7) page = i + 1;
+            else if (currentPage <= 4) page = i + 1;
+            else if (currentPage >= totalPages - 3) page = totalPages - 6 + i;
+            else page = currentPage - 3 + i;
+            return (
+              <button key={page} onClick={() => setCurrentPage(page)}
+                className={`page-btn w-8 h-8 rounded-lg text-xs font-semibold ${currentPage === page ? 'active' : 'text-slate-400 hover:text-slate-200'}`}>
+                {page}
+              </button>
+            );
+          })}
+          <button onClick={() => setCurrentPage(p => Math.min(totalPages, p+1))} disabled={currentPage === totalPages}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${currentPage === totalPages ? 'text-slate-600 cursor-not-allowed' : 'text-slate-300 hover:bg-white/5'}`}>
+            Next →
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ═══════════════════════ DOCUMENT VAULT (RAG UI) ═══════════════════════
+function DocumentVault({ vendor, theme, API_BASE }) {
+  const [docText, setDocText] = useState("");
+  const [docName, setDocName] = useState("");
+  const [isUploading, setIsUploading] = useState(false);
+  const [query, setQuery] = useState("");
+  const [isQuerying, setIsQuerying] = useState(false);
+  const [chatResult, setChatResult] = useState(null);
+  const toast = useToast();
+  
+  const tc = theme === 'light' ? 'text-slate-800' : 'text-white';
+
+  const handleUpload = async () => {
+    if (!docText || !docName) {
+      toast("Please provide both document name and text content.", "error");
+      return;
+    }
+    setIsUploading(true);
+    try {
+      const res = await fetch(`${API_BASE}/api/vendors/${vendor.vCode}/documents`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ doc_name: docName, text: docText })
+      });
+      if (!res.ok) throw new Error("Upload failed");
+      const data = await res.json();
+      toast(`Successfully indexed ${data.chunks_indexed} chunks into vault.`, "success");
+      setDocText("");
+      setDocName("");
+    } catch (err) {
+      toast(err.message, "error");
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const handleQuery = async () => {
+    if (!query) return;
+    setIsQuerying(true);
+    setChatResult(null);
+    try {
+      const res = await fetch(`${API_BASE}/api/vendors/${vendor.vCode}/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: query, top_k: 3 })
+      });
+      if (!res.ok) throw new Error("Query failed");
+      const data = await res.json();
+      setChatResult(data);
+    } catch (err) {
+      toast(err.message, "error");
+    } finally {
+      setIsQuerying(false);
+    }
+  };
+
+  return (
+    <div className="glass rounded-xl p-6 mt-6">
+      <h3 className={`text-lg font-bold mb-4 flex items-center gap-2 ${tc}`}>
+        <span className="text-xl">🗄️</span> Document Vault & AI Compliance Query
+      </h3>
+      
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Upload Section */}
+        <div className="glass-light p-5 rounded-lg border border-white/[0.05]">
+          <h4 className={`text-sm font-semibold mb-3 ${tc}`}>Ingest New Document</h4>
+          <input 
+            type="text" 
+            placeholder="Document Title (e.g. Q3 Audit Report)" 
+            value={docName}
+            onChange={e => setDocName(e.target.value)}
+            className="w-full bg-black/20 border border-white/10 rounded px-3 py-2 text-sm text-slate-300 mb-3 outline-none focus:border-bhel-500"
+          />
+          <textarea 
+            placeholder="Paste raw text content here..."
+            value={docText}
+            onChange={e => setDocText(e.target.value)}
+            className="w-full h-32 bg-black/20 border border-white/10 rounded px-3 py-2 text-sm text-slate-300 mb-3 outline-none focus:border-bhel-500 resize-none"
+          />
+          <button 
+            onClick={handleUpload} 
+            disabled={isUploading}
+            className="w-full bg-bhel-600 hover:bg-bhel-500 text-white font-medium py-2 rounded text-sm transition-all disabled:opacity-50"
+          >
+            {isUploading ? "Indexing vectors..." : "Index Document into Vault"}
+          </button>
+        </div>
+
+        {/* Chat Section */}
+        <div className="glass-light p-5 rounded-lg border border-white/[0.05] flex flex-col">
+          <h4 className={`text-sm font-semibold mb-3 ${tc}`}>Ask the Vault</h4>
+          <div className="flex gap-2 mb-4">
+            <input 
+              type="text" 
+              placeholder="e.g. What is the penalty clause for late delivery?" 
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              onKeyDown={e => e.key === 'Enter' && handleQuery()}
+              className="flex-1 bg-black/20 border border-white/10 rounded px-3 py-2 text-sm text-slate-300 outline-none focus:border-bhel-500"
+            />
+            <button 
+              onClick={handleQuery} 
+              disabled={isQuerying}
+              className="bg-bhel-600 hover:bg-bhel-500 text-white px-4 py-2 rounded text-sm transition-all disabled:opacity-50"
+            >
+              {isQuerying ? "..." : "Ask"}
+            </button>
+          </div>
+          
+          <div className="flex-1 min-h-[160px] bg-black/10 rounded-lg p-4 border border-white/5 overflow-y-auto">
+            {isQuerying ? (
+              <div className="flex items-center gap-3 text-slate-400 text-sm h-full justify-center">
+                <div className="w-4 h-4 rounded-full border-2 border-bhel-500 border-t-transparent animate-spin"></div>
+                Searching vectors & generating answer...
+              </div>
+            ) : chatResult ? (
+              <div className="space-y-4">
+                <p className="text-sm text-slate-200 leading-relaxed">{chatResult.answer}</p>
+                {chatResult.citations && chatResult.citations.length > 0 && (
+                  <div className="space-y-2 mt-4 pt-4 border-t border-white/10">
+                    <p className="text-xs font-semibold text-slate-400">Sources:</p>
+                    {chatResult.citations.map((c, i) => (
+                      <div key={i} className="bg-white/5 rounded p-2 border border-white/10">
+                        <p className="text-[10px] text-bhel-400 font-bold mb-1">{c.source}</p>
+                        <p className="text-xs text-slate-400 italic">"...{c.snippet}..."</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="text-slate-500 text-sm h-full flex items-center justify-center text-center">
+                Query the vault to generate an AI response grounded in the vendor's indexed documents.
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════════════ VENDOR PROFILE (ENHANCED) ═══════════════════════
+function Profile({ vendor, vendors, openProfile, updateCriticality, adminWeights, theme, vendorNotes, setVendorNotes }) {
+  const toast = useToast();
+  const [showWhatIf, setShowWhatIf] = useState(false);
+  const v = vendor;
+  const tc = theme === 'light' ? 'text-slate-800' : 'text-white';
+
+  if (!v) return (
+    <div className="p-6 animate-fadeIn">
+      <div className="glass rounded-xl p-16 text-center">
+        <p className="text-4xl mb-4">👤</p>
+        <h3 className={`text-lg font-semibold ${tc} mb-2`}>No Vendor Selected</h3>
+        <p className="text-sm text-slate-400">Select a vendor from the Directory to view their detailed profile.</p>
+      </div>
+    </div>
+  );
+
+  const radarData = AXES.map(ax => ({ axis: ax, score: v.scores[ax], fullMark: 100 }));
+  const weights = adminWeights[v.criticalityTier];
+  const related = vendors.filter(ov => ov.vCode !== v.vCode && ov.departments.some(d => v.departments.includes(d))).slice(0, 5);
+  const currentNote = vendorNotes[v.vCode] || "";
+
+  return (
+    <div className="p-6 space-y-4 animate-fadeIn">
+      {/* Header */}
+      <div className="glass rounded-xl p-6">
+        <div className="flex items-start justify-between">
+          <div className="flex-1">
+            <div className="flex items-center gap-3 mb-2">
+              <h2 className={`text-xl font-bold ${tc}`}>{v.name}</h2>
+              {v.criticalityOverride && <span className="text-[10px] text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">Manual Override</span>}
+            </div>
+            <div className="flex items-center gap-4 text-sm text-slate-400">
+              <span className="font-mono">V-{v.vCode}</span>
+              <span>·</span>
+              <span>{COUNTRY_FLAGS[v.country] || '🌐'} {v.city}, {v.country}</span>
+            </div>
+            <div className="flex items-center gap-2 mt-3 flex-wrap">
+              {v.departments.map(d => <DeptTag key={d} dept={d} />)}
+              {v.cities.length > 1 && (
+                <span className="text-[10px] text-slate-500">Across {v.cities.length} locations: {v.cities.join(', ')}</span>
+              )}
+            </div>
+          </div>
+          <div className="flex items-center gap-4">
+            <div className="text-center">
+              <ScoreRing score={v.compositeScore} size={72} stroke={5} vendor={v} adminWeights={adminWeights} />
+              <p className="text-[10px] text-slate-500 mt-1">Composite</p>
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 mt-4 pt-4 border-t border-white/[0.06] flex-wrap">
+          <PerfBadge tier={v.performanceTier} />
+          <CritBadge tier={v.criticalityTier} />
+          {v.riskFlags.map((f, i) => (
+            <span key={i} className="text-[10px] text-red-400 bg-red-500/10 px-2.5 py-1 rounded-full border border-red-500/20">⚠ {f}</span>
+          ))}
+          <div className="ml-auto flex items-center gap-2">
+            <span className="text-[10px] text-slate-500">Override Tier:</span>
+            {[1,2,3].map(t => (
+              <button key={t} onClick={() => { updateCriticality(v.vCode, t); toast(`Criticality updated to Tier ${t}`, 'success'); }}
+                className={`w-7 h-7 rounded text-[11px] font-bold transition-all ${v.criticalityTier === t ? 'bg-bhel-600 text-white' : 'bg-white/[0.04] text-slate-500 hover:bg-white/[0.08]'}`}>
+                T{t}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Action Intelligence + Export */}
+      <div className="flex gap-4">
+        <div className="flex-1 glass-light rounded-xl p-5 border border-bhel-500/20 bg-bhel-900/10">
+          <h3 className="text-sm font-semibold text-bhel-300 mb-2">⚡ Action Intelligence</h3>
+          <p className={`text-sm ${tc}`}>
+            {v.hasAnomaly && v.criticalityTier === 1 ? "Schedule emergency quarterly review. Performance dropped >15 points." :
+             v.hasAnomaly ? "Investigate recent performance drop." :
+             v.performanceTier === "At Risk" && v.criticalityTier === 1 ? "Initiate alternate sourcing study. Vendor is mission-critical but failing." :
+             v.performanceTier === "At Risk" ? "Place on procurement hold until compliance improves." :
+             v.criticalityTier === 1 && v.performanceTier === "Preferred" ? "Maintain strategic partnership; negotiate volume discounts." :
+             "Standard monitoring recommended."}
+          </p>
+        </div>
+        <div className="flex flex-col gap-2">
+          <button onClick={() => onDropVendor(v.vCode)} className="glass rounded-lg px-4 py-2.5 text-xs text-red-400 hover:bg-red-500/10 hover:border-red-500/30 border-red-500/20 transition-all flex items-center justify-center gap-1.5 mb-1 font-medium shadow-lg shadow-red-900/10">
+            🗑 Drop Vendor
+          </button>
+          <button onClick={() => {
+            const summary = `${v.name} (V-${v.vCode})\n${v.city}, ${v.country}\nDepts: ${v.departments.join(', ')}\nCriticality: Tier ${v.criticalityTier}\nComposite Score: ${v.compositeScore}\nPerformance: ${v.performanceTier}\n\nAxis Scores:\n${AXES.map(ax => `  ${ax}: ${v.scores[ax]}`).join('\n')}\n\nRisk Flags: ${v.riskFlags.length > 0 ? v.riskFlags.join('; ') : 'None'}`;
+            copyToClipboard(summary); toast('Vendor summary copied!', 'success');
+          }} className="glass rounded-lg px-4 py-2.5 text-xs text-slate-300 hover:bg-white/[0.06] transition-all">📋 Copy</button>
+          <button onClick={() => setShowWhatIf(!showWhatIf)}
+            className={`glass rounded-lg px-4 py-2.5 text-xs transition-all ${showWhatIf ? 'text-bhel-300 bg-bhel-600/20 border-bhel-500/30' : 'text-slate-300 hover:bg-white/[0.06]'}`}>
+            🧪 What-If
+          </button>
+        </div>
+      </div>
+
+      {/* What-If Simulator */}
+      {showWhatIf && <WhatIfPanel vendor={v} adminWeights={adminWeights} theme={theme} />}
+
+      <DocumentVault vendor={v} theme={theme} API_BASE={API_BASE} />
+
+      {/* Charts Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="glass rounded-xl p-5">
+          <h3 className={`text-sm font-semibold ${tc} mb-1`}>5-Axis Performance Profile</h3>
+          <p className="text-[10px] text-slate-500 mb-3">Weights: {AXES.map(ax => `${ax.substring(0,3)} ${Math.round(weights[ax]*100)}%`).join(' · ')}</p>
+          <ResponsiveContainer width="100%" height={280}>
+            <RadarChart data={radarData}>
+              <PolarGrid stroke="rgba(255,255,255,0.06)" />
+              <PolarAngleAxis dataKey="axis" tick={{ fill:'#94a3b8', fontSize:11 }} />
+              <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fill:'#475569', fontSize:9 }} />
+              <Radar name="Score" dataKey="score" stroke="#3391ff" fill="#3391ff" fillOpacity={0.2} strokeWidth={2} dot={{ r:4, fill:'#3391ff' }} />
+            </RadarChart>
+          </ResponsiveContainer>
+          <div className="mt-3 space-y-1.5">
+            {AXES.map(ax => (
+              <div key={ax} className="flex items-center gap-3">
+                <span className="text-[11px] text-slate-400 w-28 truncate">{ax}</span>
+                <div className="flex-1 h-2 rounded-full bg-white/[0.04] overflow-hidden">
+                  <div className="h-full rounded-full transition-all duration-700"
+                    style={{ width: `${v.scores[ax]}%`, background: PERF_TIERS.find(t => v.scores[ax] >= t.min).color }} />
+                </div>
+                <span className="text-[11px] font-semibold text-slate-300 w-10 text-right">{v.scores[ax]}</span>
+                <span className="text-[10px] text-slate-600 w-10">×{Math.round(weights[ax]*100)}%</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="glass rounded-xl p-5">
+          <h3 className={`text-sm font-semibold ${tc} mb-1`}>Quarterly Score Trend</h3>
+          <p className="text-[10px] text-slate-500 mb-3">8-quarter composite score history · Auto-flag threshold shown</p>
+          <ResponsiveContainer width="100%" height={280}>
+            <LineChart data={v.quarterlyHistory}>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+              <XAxis dataKey="quarter" tick={{ fill:'#64748b', fontSize:9 }} axisLine={false} tickLine={false} />
+              <YAxis domain={[0, 100]} tick={{ fill:'#64748b', fontSize:9 }} axisLine={false} tickLine={false} />
+              <Tooltip contentStyle={{ background:'rgba(13,21,38,0.95)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:8 }} />
+              <ReferenceLine y={v.criticalityTier === 1 ? 65 : 55} stroke="rgba(239,68,68,0.5)" strokeDasharray="6 4" label={{ value: `Threshold (${v.criticalityTier === 1 ? 65 : 55})`, fill:'#f87171', fontSize:10, position:'right' }} />
+              <Line type="monotone" dataKey="score" stroke="#3391ff" strokeWidth={2.5} dot={{ fill:'#3391ff', r:4 }} activeDot={{ r:6, fill:'#3391ff' }} name="Score" />
+            </LineChart>
+          </ResponsiveContainer>
+          <div className="mt-3 flex items-center gap-4 text-[10px]">
+            <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-bhel-500 rounded"></span><span className="text-slate-400">Composite Score</span></span>
+            <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-red-500/50 rounded"></span><span className="text-slate-400">Threshold ({v.criticalityTier === 1 ? 65 : 55})</span></span>
+          </div>
+        </div>
+      </div>
+
+      {/* Notes + Related */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="glass rounded-xl p-5">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className={`text-sm font-semibold ${tc}`}>📝 Procurement Notes</h3>
+            <span className="text-[10px] text-emerald-400 flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Auto-saved
+            </span>
+          </div>
+          <textarea value={currentNote}
+            onChange={e => { setVendorNotes(prev => ({ ...prev, [v.vCode]: e.target.value })); }}
+            rows={4} placeholder="Add notes about this vendor — audit observations, special terms, etc."
+            className="w-full bg-white/[0.03] border border-white/[0.06] rounded-lg px-3 py-2 text-sm text-slate-300 placeholder:text-slate-600 focus:outline-none focus:border-bhel-500/30 resize-none" />
+          <p className="text-[10px] text-emerald-600 mt-1">✓ Notes persisted to localStorage</p>
+        </div>
+
+        <div className="glass rounded-xl p-5">
+          <h3 className={`text-sm font-semibold ${tc} mb-3`}>🔗 Related Vendors (Same Dept.)</h3>
+          <div className="space-y-2">
+            {related.map(rv => (
+              <div key={rv.vCode} onClick={() => openProfile(rv)}
+                className="flex items-center justify-between p-2.5 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] cursor-pointer transition-all group">
+                <div className="flex-1 min-w-0">
+                  <p className={`text-xs truncate group-hover:text-bhel-300 transition-colors ${tc}`}>{rv.name}</p>
+                  <div className="flex items-center gap-2 mt-0.5">
+                    <span className="text-[10px] text-slate-500">{rv.country}</span>
+                    {rv.departments.map(d => <DeptTag key={d} dept={d} />)}
+                  </div>
+                </div>
+                <ScoreRing score={rv.compositeScore} size={28} stroke={2} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────── WHAT-IF PANEL ───────────────────────
+function WhatIfPanel({ vendor, adminWeights, theme }) {
+  const [simScores, setSimScores] = useState(() => ({ ...vendor.scores }));
+  const tc = theme === 'light' ? 'text-slate-800' : 'text-white';
+
+  useEffect(() => { setSimScores({ ...vendor.scores }); }, [vendor.vCode]);
+
+  const weights = adminWeights[vendor.criticalityTier];
+  const originalComposite = vendor.compositeScore;
+  const simComposite = Math.round(AXES.reduce((s, ax) => s + simScores[ax] * weights[ax], 0) * 10) / 10;
+  const simTier = PERF_TIERS.find(t => simComposite >= t.min);
+  const delta = Math.round((simComposite - originalComposite) * 10) / 10;
+
+  return (
+    <div className="glass rounded-xl p-5 border border-bhel-500/20 animate-fadeIn" style={{background:'linear-gradient(135deg,rgba(12,31,70,0.4),rgba(8,14,26,0.6))'}}>
+      <div className="flex items-center justify-between mb-4">
+        <h3 className={`text-sm font-semibold ${tc} flex items-center gap-2`}>🧪 What-If Score Simulator</h3>
+        <button onClick={() => setSimScores({ ...vendor.scores })} className="text-[10px] text-slate-400 hover:text-slate-200 px-2 py-1 rounded border border-white/10 hover:border-white/20 transition-all">
+          ↺ Reset
+        </button>
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Sliders */}
+        <div className="lg:col-span-2 space-y-3">
+          {AXES.map(ax => {
+            const orig = vendor.scores[ax];
+            const sim = simScores[ax];
+            const diff = Math.round((sim - orig) * 10) / 10;
+            return (
+              <div key={ax} className="flex items-center gap-3">
+                <span className="text-[11px] text-slate-400 w-28 truncate">{ax}</span>
+                <input type="range" min="0" max="100" step="0.5" value={sim}
+                  onChange={e => setSimScores(prev => ({ ...prev, [ax]: parseFloat(e.target.value) }))}
+                  className="flex-1 h-1.5 rounded-full appearance-none cursor-pointer"
+                  style={{ background: `linear-gradient(to right, #3391ff ${sim}%, rgba(255,255,255,0.06) ${sim}%)` }} />
+                <span className="text-[11px] font-bold text-bhel-300 w-10 text-right">{sim}</span>
+                {diff !== 0 && (
+                  <span className={`text-[10px] font-bold w-12 text-right ${diff > 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                    {diff > 0 ? '+' : ''}{diff}
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        {/* Result */}
+        <div className="flex flex-col items-center justify-center gap-3 p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+          <p className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Simulated Score</p>
+          <ScoreRing score={simComposite} size={80} stroke={5} />
+          <div className="text-center">
+            <PerfBadge tier={simTier.name} />
+            {delta !== 0 && (
+              <p className={`text-sm font-bold mt-2 ${delta > 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                {delta > 0 ? '▲' : '▼'} {Math.abs(delta)} pts
+              </p>
+            )}
+          </div>
+          <div className="text-[10px] text-slate-600 text-center mt-1">
+            Original: {originalComposite} ({vendor.performanceTier})
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════════════ COMPARE VIEW ═══════════════════════
+function CompareView({ vendors, allVendors, toggleCompare, theme }) {
+  const [searchTerm, setSearchTerm] = useState("");
+  const tc = theme === 'light' ? 'text-slate-800' : 'text-white';
+  const toast = useToast();
+  const searchResults = useMemo(() => {
+    if (!searchTerm) return [];
+    const q = searchTerm.toLowerCase();
+    return allVendors.filter(v => (v.name.toLowerCase().includes(q) || v.vCode.includes(q)) && !vendors.some(cv => cv.vCode === v.vCode)).slice(0, 8);
+  }, [searchTerm, allVendors, vendors]);
+
+  if (vendors.length < 2) return (
+    <div className="p-6 animate-fadeIn max-w-2xl mx-auto mt-12">
+      <div className="glass rounded-xl p-8 text-center border border-bhel-500/20">
+        <div className="w-16 h-16 bg-bhel-900/50 rounded-full flex items-center justify-center mx-auto mb-4 border border-bhel-500/30">
+          <span className="text-2xl">⚖️</span>
+        </div>
+        <h2 className={`text-xl font-bold ${tc} mb-2`}>Vendor Comparison Engine</h2>
+        <p className="text-sm text-slate-400 mb-6">Select 2–4 vendors to perform a side-by-side performance analysis.</p>
+        <div className="relative text-left max-w-md mx-auto">
+          <span className="absolute left-3 top-2.5 text-slate-500">🔍</span>
+          <input type="text" value={searchTerm} onChange={e => setSearchTerm(e.target.value)}
+            placeholder="Search vendors by name or V-Code..."
+            className="w-full bg-slate-900/80 border border-white/10 rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-bhel-500/50 transition-all" />
+          {searchResults.length > 0 && (
+            <div className="absolute top-full left-0 right-0 mt-2 bg-[#0d1526] border border-white/10 rounded-lg shadow-2xl overflow-hidden z-20">
+              {searchResults.map(v => (
+                <div key={v.vCode} onClick={() => { toggleCompare(v); setSearchTerm(""); }}
+                  className="flex items-center justify-between p-3 border-b border-white/[0.04] hover:bg-white/[0.04] cursor-pointer group">
+                  <div>
+                    <p className="text-xs font-medium text-slate-200 group-hover:text-white truncate max-w-[250px]">{v.name}</p>
+                    <p className="text-[10px] text-slate-500 mt-0.5">V-{v.vCode} · {v.country}</p>
+                  </div>
+                  <span className="text-bhel-400 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">Add +</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+        {vendors.length > 0 && (
+          <div className="mt-8 text-left bg-white/[0.02] border border-white/[0.04] rounded-lg p-4 max-w-md mx-auto">
+            <p className="text-xs font-semibold text-slate-300 mb-3 border-b border-white/[0.06] pb-2">Currently selected ({vendors.length}/4):</p>
+            {vendors.map(v => (
+              <div key={v.vCode} className="flex items-center justify-between py-1">
+                <span className="text-xs text-slate-300 truncate max-w-[200px]">• {v.name}</span>
+                <button onClick={() => toggleCompare(v)} className="text-[10px] text-red-400 hover:text-red-300 px-2 py-1 rounded hover:bg-red-500/10">Remove</button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
+  const COMPARE_COLORS = ["#3391ff","#10b981","#f59e0b","#ec4899"];
+  const radarData = AXES.map(ax => {
+    const entry = { axis: ax };
+    vendors.forEach((v, i) => { entry[`v${i}`] = v.scores[ax]; });
+    return entry;
+  });
+
+  return (
+    <div className="p-6 space-y-4 animate-fadeIn">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className={`text-2xl font-bold ${tc}`}>Vendor Comparison</h2>
+          <p className="text-sm text-slate-400 mt-1">Side-by-side performance analysis of {vendors.length} vendors</p>
+        </div>
+        <button onClick={() => {
+          const text = vendors.map(v => `${v.name}: ${v.compositeScore} (${v.performanceTier})`).join('\n');
+          copyToClipboard(text); toast('Comparison copied!', 'success');
+        }} className="text-xs text-bhel-400 hover:text-bhel-300 px-3 py-1.5 rounded-lg border border-bhel-700/30">📋 Copy</button>
+      </div>
+
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {vendors.map((v, i) => (
+          <div key={v.vCode} className="glass rounded-xl p-4 card-hover" style={{ borderTop: `3px solid ${COMPARE_COLORS[i]}` }}>
+            <div className="flex items-center gap-2 mb-2">
+              <div className="w-3 h-3 rounded-full" style={{ background: COMPARE_COLORS[i] }}></div>
+              <span className="text-[10px] font-mono text-slate-500">V-{v.vCode}</span>
+            </div>
+            <p className={`text-sm font-semibold ${tc} truncate mb-1`} title={v.name}>{v.name}</p>
+            <p className="text-[10px] text-slate-500 mb-2">{v.country} · {v.city}</p>
+            <div className="flex items-center gap-2">
+              <ScoreRing score={v.compositeScore} size={36} stroke={3} />
+              <div><PerfBadge tier={v.performanceTier} small /><div className="mt-1"><CritBadge tier={v.criticalityTier} small /></div></div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="glass rounded-xl p-5">
+        <h3 className={`text-sm font-semibold ${tc} mb-4`}>Multi-Vendor Radar Overlay</h3>
+        <ResponsiveContainer width="100%" height={350}>
+          <RadarChart data={radarData}>
+            <PolarGrid stroke="rgba(255,255,255,0.06)" />
+            <PolarAngleAxis dataKey="axis" tick={{ fill:'#94a3b8', fontSize:11 }} />
+            <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fill:'#475569', fontSize:9 }} />
+            {vendors.map((v, i) => (
+              <Radar key={v.vCode} name={v.name.substring(0,20)} dataKey={`v${i}`}
+                stroke={COMPARE_COLORS[i]} fill={COMPARE_COLORS[i]} fillOpacity={0.08} strokeWidth={2} dot={{ r:3, fill:COMPARE_COLORS[i] }} />
+            ))}
+            <Legend wrapperStyle={{ color:'#94a3b8', fontSize:11 }} />
+          </RadarChart>
+        </ResponsiveContainer>
+      </div>
+
+      <div className="glass rounded-xl p-5">
+        <h3 className={`text-sm font-semibold ${tc} mb-4`}>Axis-by-Axis Breakdown</h3>
+        <table className="w-full">
+          <thead>
+            <tr className="border-b border-white/[0.06]">
+              <th className="px-3 py-2 text-left text-[10px] font-bold uppercase tracking-wider text-slate-400">Metric</th>
+              {vendors.map((v, i) => (
+                <th key={v.vCode} className="px-3 py-2 text-center text-[10px] font-bold uppercase tracking-wider" style={{ color: COMPARE_COLORS[i] }}>
+                  {v.name.substring(0,18)}...
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {AXES.map(ax => {
+              const scores = vendors.map(v => v.scores[ax]);
+              const maxScore = Math.max(...scores);
+              return (
+                <tr key={ax} className="border-b border-white/[0.03]">
+                  <td className="px-3 py-2.5 text-xs text-slate-400">{ax}</td>
+                  {vendors.map((v, i) => (
+                    <td key={v.vCode} className="px-3 py-2.5 text-center">
+                      <span className={`text-sm font-semibold ${v.scores[ax] === maxScore ? 'text-emerald-400' : 'text-slate-300'}`}>
+                        {v.scores[ax]}{v.scores[ax] === maxScore && ' ★'}
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
+            <tr className="border-t-2 border-white/[0.08]">
+              <td className={`px-3 py-3 text-xs font-bold ${tc}`}>Composite</td>
+              {vendors.map((v, i) => {
+                const maxComp = Math.max(...vendors.map(x => x.compositeScore));
+                return (
+                  <td key={v.vCode} className="px-3 py-3 text-center">
+                    <span className={`text-lg font-bold ${v.compositeScore === maxComp ? 'text-emerald-400' : 'text-slate-300'}`}>{v.compositeScore}</span>
+                  </td>
+                );
+              })}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════════════ ADMIN / SCORING CONFIG ═══════════════════════
+function AdminView({ weights, setWeights, vendors, setVendors, setAuditHistory, theme }) {
+  const toast = useToast();
+  const tc = theme === 'light' ? 'text-slate-800' : 'text-white';
+
+  const updateWeight = (tier, axis, value) => {
+    setWeights(prev => {
+      const next = JSON.parse(JSON.stringify(prev));
+      next[tier][axis] = value / 100;
+      const total = AXES.reduce((s, ax) => s + next[tier][ax], 0);
+      if (total > 0) AXES.forEach(ax => { next[tier][ax] = Math.round((next[tier][ax] / total) * 100) / 100; });
+      return next;
+    });
+  };
+
+  const applyWeights = () => {
+    setAuditHistory(prev => [{
+      timestamp: new Date().toISOString(), user: "Current User",
+      action: `Weight configuration updated and applied to ${vendors.length} vendors`
+    }, ...prev]);
+    setVendors(prev => prev.map(v => {
+      const w = weights[v.criticalityTier];
+      const composite = Math.round(AXES.reduce((s, ax) => s + v.scores[ax] * w[ax], 0) * 10) / 10;
+      const perfTier = PERF_TIERS.find(t => composite >= t.min).name;
+      return { ...v, compositeScore: composite, performanceTier: perfTier };
+    }));
+    toast('Weights applied to all vendors', 'success');
+  };
+
+  const TIER_LABELS = { 1:"Tier 1 – Mission Critical", 2:"Tier 2 – Important", 3:"Tier 3 – Routine" };
+  const TIER_DESC = {
+    1: "Core forgings, castings, turbine/generator components — Quality & Delivery weighted highest",
+    2: "Fabrication, boiler, specialized services — balanced weighting across all axes",
+    3: "Consumables, general services — Cost & Responsiveness weighted highest"
+  };
+
+  return (
+    <div className="p-6 space-y-4 animate-fadeIn">
+      <div>
+        <h2 className={`text-2xl font-bold ${tc}`}>Scoring Configuration</h2>
+        <p className="text-sm text-slate-400 mt-1">Adjust weightage sliders per criticality tier — weights auto-normalize to 100%</p>
+      </div>
+
+      {[1, 2, 3].map(tier => (
+        <div key={tier} className="glass rounded-xl p-5 card-hover">
+          <div className="flex items-center gap-3 mb-1">
+            <CritBadge tier={tier} />
+            <h3 className={`text-sm font-semibold ${tc}`}>{TIER_LABELS[tier]}</h3>
+          </div>
+          <p className="text-[10px] text-slate-500 mb-4">{TIER_DESC[tier]}</p>
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+            {AXES.map(ax => (
+              <div key={ax}>
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-[11px] text-slate-400">{ax}</span>
+                  <span className="text-[11px] font-bold text-bhel-300">{Math.round(weights[tier][ax] * 100)}%</span>
+                </div>
+                <input type="range" min="0" max="100" value={Math.round(weights[tier][ax] * 100)}
+                  onChange={e => updateWeight(tier, ax, parseInt(e.target.value))}
+                  className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
+                  style={{ background: `linear-gradient(to right, #3391ff ${Math.round(weights[tier][ax]*100)}%, rgba(255,255,255,0.06) ${Math.round(weights[tier][ax]*100)}%)` }} />
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 text-[10px] text-slate-600">
+            Total: {Math.round(AXES.reduce((s, ax) => s + weights[tier][ax], 0) * 100)}% (auto-normalized)
+          </div>
+        </div>
+      ))}
+
+      <div className="flex gap-3">
+        <button onClick={applyWeights}
+          className="px-6 py-3 bg-gradient-to-r from-bhel-600 to-teal-600 text-white rounded-lg text-sm font-semibold hover:from-bhel-500 hover:to-teal-500 transition-all shadow-lg shadow-bhel-900/30">
+          Apply Updated Weights to All Vendors
+        </button>
+        <button onClick={() => { setWeights(JSON.parse(JSON.stringify(CRIT_WEIGHTS))); toast('Weights reset to defaults', 'info'); }}
+          className="px-6 py-3 border border-white/10 text-slate-400 rounded-lg text-sm font-medium hover:bg-white/5 transition-all">
+          Reset to Defaults
+        </button>
+      </div>
+
+      <div className="glass rounded-xl p-5">
+        <h3 className={`text-sm font-semibold ${tc} mb-2`}>How Weighted Scoring Works</h3>
+        <div className="text-xs text-slate-400 space-y-2">
+          <p><strong className="text-slate-300">Core Differentiator:</strong> Unlike flat-formula systems, this model applies <strong>different weight profiles</strong> based on each vendor's criticality tier.</p>
+          <p><strong className="text-slate-300">Formula:</strong> Composite Score = Σ (Axis Score × Axis Weight for vendor's Criticality Tier)</p>
+          <p><strong className="text-slate-300">Auto-tiering:</strong> Preferred (≥85), Approved (65–84), Watchlist (45–64), At Risk (&lt;45). If a vendor drops below threshold for 2+ consecutive quarters, they are auto-flagged.</p>
+          <p><strong className="text-slate-300">Persistence:</strong> All weight changes, criticality overrides, and notes are saved to localStorage and persist across sessions.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════════════ GEOGRAPHY VIEW (NEW) ═══════════════════════
+function GeographyView({ vendors, theme, jumpToFiltered, openProfile }) {
+  const tc = theme === 'light' ? 'text-slate-800' : 'text-white';
+  const [hoveredCountry, setHoveredCountry] = useState(null);
+
+  const countryData = useMemo(() => {
+    const map = {};
+    vendors.forEach(v => {
+      if (!map[v.country]) map[v.country] = { country: v.country, count: 0, tier1: 0, atRisk: 0, vendors: [] };
+      map[v.country].count++;
+      if (v.criticalityTier === 1) map[v.country].tier1++;
+      if (v.performanceTier === 'At Risk' || v.performanceTier === 'Watchlist') map[v.country].atRisk++;
+      map[v.country].vendors.push(v);
+    });
+    return Object.values(map).sort((a, b) => b.count - a.count);
+  }, [vendors]);
+
+  const maxCount = Math.max(...countryData.map(c => c.count));
+
+  const getColor = (cd) => {
+    if (cd.atRisk > cd.count * 0.4) return '#ef4444';
+    if (cd.tier1 > 0) return '#f59e0b';
+    return '#10b981';
+  };
+
+  const regionGroups = useMemo(() => {
+    const regions = { 'South Asia': [], 'East Asia': [], 'Europe': [], 'Americas': [], 'Other': [] };
+    countryData.forEach(cd => {
+      if (['INDIA','SINGAPORE'].includes(cd.country)) regions['South Asia'].push(cd);
+      else if (['CHINA','JAPAN','SOUTH KOREA','HONG KONG'].includes(cd.country)) regions['East Asia'].push(cd);
+      else if (['GERMANY','FRANCE','ITALY','SWITZERLAND','CZECH REPUBLIC','FINLAND','RUSSIA','THE NETHERLANDS','HUNGARY','UNITED KINGDOM','AUSTRIA','IRELAND'].includes(cd.country)) regions['Europe'].push(cd);
+      else if (['USA'].includes(cd.country)) regions['Americas'].push(cd);
+      else regions['Other'].push(cd);
+    });
+    return Object.entries(regions).filter(([,v]) => v.length > 0);
+  }, [countryData]);
+
+  return (
+    <div className="p-6 space-y-6 animate-fadeIn">
+      <div>
+        <h2 className={`text-2xl font-bold ${tc}`}>Global Vendor Geography</h2>
+        <p className="text-sm text-slate-400 mt-1">{countryData.length} countries · Vendor distribution across supply chain</p>
+      </div>
+
+      {/* Interactive Map */}
+      <div className="glass rounded-xl p-6 card-hover relative overflow-hidden">
+        <div className="absolute inset-0 opacity-5" style={{backgroundImage:'radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px)', backgroundSize:'20px 20px'}}></div>
+        <h3 className={`text-sm font-semibold ${tc} mb-4 relative z-10`}>🗺️ Supply Chain Map</h3>
+        <div className="relative z-10" style={{ height: 380 }}>
+          <svg width="100%" height="100%" viewBox="0 0 100 65" preserveAspectRatio="xMidYMid meet" className="relative z-10">
+            {/* Map Image Layer */}
+            <image href="./world-map.svg" x="0" y="0" width="100" height="65" opacity="0.2" style={{ filter: theme === 'light' ? 'invert(0.8)' : 'invert(1)' }} pointerEvents="none" />
+            {/* Grid dots */}
+            {Array.from({length:20}, (_, i) => Array.from({length:12}, (_, j) => (
+              <circle key={`${i}-${j}`} cx={i*5+2.5} cy={j*5.5+2} r="0.15" fill="rgba(255,255,255,0.08)" />
+            ))).flat()}
+            {/* Country bubbles */}
+            {countryData.map(cd => {
+              const pos = COUNTRY_GEO[cd.country];
+              if (!pos) return null;
+              const r = Math.max(1.2, Math.min(4, (cd.count / maxCount) * 4));
+              const color = getColor(cd);
+              const isHovered = hoveredCountry === cd.country;
+              return (
+                <g key={cd.country} className="geo-bubble" onClick={() => jumpToFiltered('country', cd.country)}
+                  onMouseEnter={() => setHoveredCountry(cd.country)} onMouseLeave={() => setHoveredCountry(null)}>
+                  <circle cx={pos.x} cy={pos.y} r={r + 1.5} fill={color} opacity={0.15} />
+                  <circle cx={pos.x} cy={pos.y} r={r} fill={color} opacity={isHovered ? 1 : 0.7}
+                    stroke={isHovered ? '#fff' : 'none'} strokeWidth="0.3" />
+                  <text x={pos.x} y={pos.y + r + 2.5} textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="1.8" fontWeight="500">
+                    {cd.country.length > 8 ? cd.country.substring(0,7) + '.' : cd.country}
+                  </text>
+                  <text x={pos.x} y={pos.y + 0.5} textAnchor="middle" fill="white" fontSize="1.6" fontWeight="700">
+                    {cd.count}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+          {/* Hover tooltip */}
+          {hoveredCountry && (() => {
+            const cd = countryData.find(c => c.country === hoveredCountry);
+            const pos = COUNTRY_GEO[hoveredCountry];
+            if (!cd || !pos) return null;
+            return (
+              <div className="absolute z-20 glass rounded-lg p-3 shadow-2xl pointer-events-none min-w-[180px]"
+                style={{ left: `${pos.x}%`, top: `${Math.max(5, pos.y - 10)}%`, transform: 'translate(-50%, -100%)' }}>
+                <p className={`text-xs font-bold ${tc}`}>{COUNTRY_FLAGS[cd.country]} {cd.country}</p>
+                <div className="text-[10px] text-slate-400 mt-1 space-y-0.5">
+                  <p>Total Vendors: <strong className="text-slate-200">{cd.count}</strong></p>
+                  <p>Tier 1 Critical: <strong className="text-amber-400">{cd.tier1}</strong></p>
+                  <p>At Risk/Watchlist: <strong className="text-red-400">{cd.atRisk}</strong></p>
+                </div>
+                <p className="text-[9px] text-bhel-400 mt-1.5">Click to filter directory →</p>
+              </div>
+            );
+          })()}
+        </div>
+        <div className="flex items-center gap-6 mt-4 relative z-10">
+          <span className="flex items-center gap-1.5 text-[10px] text-slate-400"><span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Healthy</span>
+          <span className="flex items-center gap-1.5 text-[10px] text-slate-400"><span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Has Tier 1 suppliers</span>
+          <span className="flex items-center gap-1.5 text-[10px] text-slate-400"><span className="w-2.5 h-2.5 rounded-full bg-red-500"></span> High risk concentration</span>
+          <span className="text-[10px] text-slate-600 ml-auto">Bubble size = vendor count</span>
+        </div>
+      </div>
+
+      {/* Region Cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4">
+        {regionGroups.map(([region, cdList]) => (
+          <div key={region} className="glass rounded-xl p-4 card-hover">
+            <h4 className={`text-xs font-bold ${tc} uppercase tracking-wider mb-3`}>{region}</h4>
+            <div className="space-y-2">
+              {cdList.map(cd => (
+                <div key={cd.country} onClick={() => jumpToFiltered('country', cd.country)}
+                  className="flex items-center justify-between p-2 rounded-lg bg-white/[0.02] hover:bg-white/[0.05] cursor-pointer transition-all group">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm">{COUNTRY_FLAGS[cd.country] || '🌐'}</span>
+                    <div>
+                      <p className={`text-xs font-medium group-hover:text-bhel-300 transition-colors ${tc}`}>{cd.country}</p>
+                      <p className="text-[10px] text-slate-500">{cd.count} vendors</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {cd.tier1 > 0 && <span className="text-[9px] text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded">T1:{cd.tier1}</span>}
+                    {cd.atRisk > 0 && <span className="text-[9px] text-red-400 bg-red-500/10 px-1.5 py-0.5 rounded">⚠{cd.atRisk}</span>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Top vendors per country */}
+      <div className="glass rounded-xl p-5">
+        <h3 className={`text-sm font-semibold ${tc} mb-4`}>Top Vendor by Country</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {countryData.slice(0, 9).map(cd => {
+            const top = cd.vendors.sort((a,b) => b.compositeScore - a.compositeScore)[0];
+            return (
+              <div key={cd.country} onClick={() => openProfile(top)}
+                className="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] cursor-pointer transition-all">
+                <span className="text-xl">{COUNTRY_FLAGS[cd.country] || '🌐'}</span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-[10px] text-slate-500">{cd.country} · Best performer</p>
+                  <p className={`text-xs font-medium ${tc} truncate`}>{top.name}</p>
+                </div>
+                <ScoreRing score={top.compositeScore} size={32} stroke={2.5} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── MOUNT ───
+function Root() {
+  return (
+    <ToastProvider>
+      <App />
+    </ToastProvider>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Root />);
+</script>
+</body>
+</html>
